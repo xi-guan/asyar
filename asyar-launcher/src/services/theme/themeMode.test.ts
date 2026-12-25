@@ -123,6 +123,23 @@ describe('themeMode', () => {
     expect(mq.addEventListener).toHaveBeenCalledTimes(1);
   });
 
+  it('pinned theme survives a later preference apply', async () => {
+    installMatchMedia(false);
+    const { mod } = await loadModule();
+    mod.pinTheme('dark');
+    mod.applyThemePreference('system');
+    expect(document.documentElement.dataset.theme).toBe('dark');
+  });
+
+  it('pinned theme survives an OS toggle while preference is "system"', async () => {
+    const mq = installMatchMedia(true);
+    const { mod } = await loadModule();
+    mod.applyThemePreference('system');
+    mod.pinTheme('dark');
+    mq.emit(false);
+    expect(document.documentElement.dataset.theme).toBe('dark');
+  });
+
   // ── set_panel_appearance IPC tests ──────────────────────────────────────────
 
   it('applyThemePreference("dark") invokes setPanelAppearance with pref="dark"', async () => {

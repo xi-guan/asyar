@@ -54,8 +54,6 @@
   import RequiredPreferencesView from '../components/settings/RequiredPreferencesView.svelte';
   import { preferencesPromptStore } from '../services/extension/preferencesPromptStore.svelte';
 
-  document.documentElement.dataset.window = 'launcher';
-
   // Instantiate the controller
   const controller = new LauncherController();
 

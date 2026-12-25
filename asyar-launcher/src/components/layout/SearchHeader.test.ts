@@ -11,6 +11,18 @@ vi.mock('../index', async () => ({
 import SearchHeader from './SearchHeader.svelte';
 import { searchBarAccessoryService } from '../../services/search/searchBarAccessoryService.svelte';
 
+describe('SearchHeader leading slot', () => {
+  it('renders no leading slot at the root so the query starts at the edge', () => {
+    const view = render(SearchHeader, { value: '' });
+    expect(view.container.querySelector('.leading-slot')).toBeNull();
+  });
+
+  it('shows the back button inside a view', () => {
+    const view = render(SearchHeader, { value: '', showBack: true });
+    expect(view.container.querySelector('.leading-slot .back-button-new')).not.toBeNull();
+  });
+});
+
 describe('SearchHeader context hints', () => {
   it('previews a portal prefix as the input that Tab will enter', () => {
     const view = render(SearchHeader, {

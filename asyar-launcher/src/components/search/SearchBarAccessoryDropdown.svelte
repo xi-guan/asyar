@@ -2,7 +2,6 @@
   import Input from '../base/Input.svelte';
   import EmptyState from '../feedback/EmptyState.svelte';
   import { tick } from 'svelte';
-  import KeyboardHint from '../base/KeyboardHint.svelte';
   import { searchBarAccessoryService } from '../../services/search/searchBarAccessoryService.svelte';
   import { t } from '../../services/i18n';
   import type { SearchBarAccessoryDropdownOption } from 'asyar-sdk/contracts';
@@ -311,7 +310,6 @@
       <polyline points="2,3.5 5,6.5 8,3.5" />
     </svg>
   </button>
-  <KeyboardHint keys={['⌘', 'P']} />
 
   {#if open}
     <div
@@ -405,9 +403,9 @@
     align-items: center;
     gap: var(--space-2);
     padding: var(--space-1) var(--space-3);
-    background: var(--bg-tertiary);
+    background: transparent;
     color: var(--text-primary);
-    border: var(--border-width-thin) solid var(--border-color);
+    border: none;
     border-radius: var(--radius-sm);
     font-family: var(--font-ui);
     font-size: var(--font-size-sm);

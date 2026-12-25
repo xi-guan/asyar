@@ -494,10 +494,10 @@ html[data-footer-style='glass'] {
     --bg-secondary: rgba(40, 40, 42, var(--surface-alpha));
     --bg-tertiary: rgba(50, 50, 52, var(--surface-alpha));
     --bg-hover: rgba(64, 64, 66, calc(var(--surface-alpha) - 0.1));
-    /* Selection is the only chromatic surface. Its pale blue source preserves
-       a luminance step as vibrancy brightens over light desktop content, while
-       remaining translucent enough for the material to adapt underneath. */
-    --bg-selected: rgba(120, 150, 245, 0.24);
+    /* Selection is a neutral veil. Its white source preserves a luminance step
+       as vibrancy brightens over light desktop content, while remaining
+       translucent enough for the material to adapt underneath. */
+    --bg-selected: rgba(255, 255, 255, 0.12);
     --bg-secondary-full-opacity: rgba(40, 40, 42);
     --bg-popup: rgb(30, 30, 32);
     --footer-glass-bg: rgba(255, 255, 255, 0.07);
@@ -577,7 +577,7 @@ html[data-footer-style='glass'] {
   --bg-secondary: rgba(40, 40, 42, var(--surface-alpha));
   --bg-tertiary: rgba(50, 50, 52, var(--surface-alpha));
   --bg-hover: rgba(64, 64, 66, calc(var(--surface-alpha) - 0.1));
-  --bg-selected: rgba(120, 150, 245, 0.24);
+  --bg-selected: rgba(255, 255, 255, 0.12);
   --bg-secondary-full-opacity: rgba(40, 40, 42);
   --bg-popup: rgb(30, 30, 32);
   --footer-glass-bg: rgba(255, 255, 255, 0.07);
@@ -646,7 +646,7 @@ html[data-footer-style='glass'] {
     --bg-secondary: rgba(230, 230, 235, var(--surface-alpha));
     --bg-tertiary: rgba(245, 245, 247, var(--surface-alpha));
     --bg-hover: rgba(220, 220, 225, calc(var(--surface-alpha) - 0.15));
-    --bg-selected: rgba(42, 85, 214, 0.13);
+    --bg-selected: rgba(60, 60, 67, 0.14);
     --bg-secondary-full-opacity: rgb(230, 230, 235);
     --bg-popup: rgb(240, 240, 245);
     --footer-glass-bg: rgba(255, 255, 255, 0.55);
@@ -714,7 +714,7 @@ html[data-footer-style='glass'] {
   --bg-secondary: rgba(230, 230, 235, var(--surface-alpha));
   --bg-tertiary: rgba(245, 245, 247, var(--surface-alpha));
   --bg-hover: rgba(220, 220, 225, calc(var(--surface-alpha) - 0.15));
-  --bg-selected: rgba(42, 85, 214, 0.13);
+  --bg-selected: rgba(60, 60, 67, 0.14);
   --bg-secondary-full-opacity: rgb(230, 230, 235);
   --bg-popup: rgb(240, 240, 245);
   --footer-glass-bg: rgba(255, 255, 255, 0.55);
@@ -925,9 +925,8 @@ html[data-footer-style='glass'] {
   .result-item {
     @apply w-full text-left flex flex-col justify-center gap-1 cursor-default;
     /* 8px here plus the list's own --space-3 inset puts the row's content on
-       16px — the same left edge as the query in the header, which uses px-4.
-       This was 9px, which put every result 1px to the right of the text the
-       user typed and sat off the 2px grid. */
+       16px. The header query starts at 24px (pl-6) so it clears the 20px
+       window corner. This was 9px, which sat off the 2px grid. */
     padding: 0 var(--space-3);
     min-height: var(--shell-row-h);
     border-radius: var(--radius-md);

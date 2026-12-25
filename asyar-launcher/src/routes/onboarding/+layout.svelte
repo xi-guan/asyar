@@ -6,6 +6,7 @@
   import { settingsService } from '../../services/settings/settingsService.svelte';
   import { logService } from '../../services/log/logService';
   import { initProviders } from '../../services/ai/initProviders';
+  import { pinTheme } from '../../services/theme/themeMode';
   import { handleOnboardingKeydown } from './onboardingKeydown';
   import { onboardingNav } from './onboardingNav.svelte';
   import '../../resources/styles/style.css';
@@ -44,7 +45,7 @@
     }
 
     // Pin onboarding to dark mode so the spotlight stage always keeps its intended contrast.
-    document.documentElement.dataset.theme = 'dark';
+    pinTheme('dark');
 
     void onboardingService.load();
   });

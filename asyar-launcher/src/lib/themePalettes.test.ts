@@ -73,13 +73,13 @@ const PALETTES = [
     mode: 'dark',
     tracking: /@media \(prefers-color-scheme: dark\)\s*\{\s*:root:not\(\[data-theme\]\)/,
     forced: /^:root\[data-theme='dark'\]\s*(?=\{)/m,
-    selected: 'rgba(120, 150, 245, 0.24)',
+    selected: 'rgba(255, 255, 255, 0.12)',
   },
   {
     mode: 'light',
     tracking: /@media \(prefers-color-scheme: light\)\s*\{\s*:root:not\(\[data-theme\]\)/,
     forced: /^:root\[data-theme='light'\]\s*(?=\{)/m,
-    selected: 'rgba(42, 85, 214, 0.13)',
+    selected: 'rgba(60, 60, 67, 0.14)',
   },
 ] as const;
 
@@ -102,7 +102,7 @@ describe.each(PALETTES)('$mode palette', ({ tracking, forced, selected }) => {
     }
   });
 
-  it('keeps selection accent-tinted instead of neutral gray', () => {
+  it('keeps selection neutral gray', () => {
     expect(osTracking['--bg-selected']).toBe(selected);
     expect(userForced['--bg-selected']).toBe(selected);
   });
