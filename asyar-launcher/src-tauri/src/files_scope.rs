@@ -204,6 +204,27 @@ pub fn deny_roots(home: &Path) -> Vec<PathBuf> {
     roots
 }
 
+pub fn credential_globs(home: &Path) -> Vec<globset::Glob> {
+    let mut homes = vec![home.to_path_buf()];
+    homes.extend(dunce::canonicalize(home).ok().filter(|c| c != home));
+    homes
+        .iter()
+        .map(|h| globset::escape(&h.to_string_lossy().replace('\\', "/")))
+        .flat_map(|h| {
+            HOME_RELATIVE_DENY
+                .iter()
+                .chain(TOKEN_FILE_DENY)
+                .flat_map(move |rel| [format!("{h}/{rel}"), format!("{h}/{rel}/**")])
+        })
+        .filter_map(|pattern| {
+            globset::GlobBuilder::new(&pattern)
+                .case_insensitive(CASE_INSENSITIVE_FS)
+                .build()
+                .ok()
+        })
+        .collect()
+}
+
 /// Secret references may read opted-in token files, never credential stores.
 pub fn secret_source_deny_roots(home: &Path) -> Vec<PathBuf> {
     let mut roots: Vec<PathBuf> = HOME_RELATIVE_DENY

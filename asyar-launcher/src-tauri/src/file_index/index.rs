@@ -459,7 +459,7 @@ impl FileIndex {
     }
 }
 
-/// Serializable form of the whole index — the body of the v3 snapshot.
+/// Serializable form of the whole index — the body of the v4 snapshot.
 /// Derived lookup structures (`path_lookup`, `tail_by_hash`) are rebuilt at
 /// load time, not persisted.
 #[derive(serde::Serialize, serde::Deserialize)]

@@ -16,6 +16,7 @@ use ignore::{WalkBuilder, WalkState};
 use super::file_id;
 use super::index::ScannedEntry;
 use super::types::EntryKind;
+use crate::files_scope::credential_globs;
 
 /// Safety valve: stop scanning once the index would exceed this many
 /// entries, regardless of exclusions. Surfaced to the user as `CapReached`.
@@ -88,7 +89,8 @@ pub fn walk_root(root: &Path, custom_ignore_patterns: &[String], cap: usize) -> 
     let threads = std::thread::available_parallelism()
         .map(|n| n.get().min(4))
         .unwrap_or(1);
-    walk_root_with_threads(root, custom_ignore_patterns, cap, threads)
+    let home = dirs::home_dir();
+    walk_root_with_threads(root, custom_ignore_patterns, cap, threads, home.as_deref())
 }
 
 /// Same as `walk_root` with an explicit thread count — the parallel walk is
@@ -98,6 +100,7 @@ pub(crate) fn walk_root_with_threads(
     custom_ignore_patterns: &[String],
     cap: usize,
     threads: usize,
+    home: Option<&Path>,
 ) -> WalkOutcome {
     let mut builder = WalkBuilder::new(root);
     builder
@@ -118,6 +121,14 @@ pub(crate) fn walk_root_with_threads(
     }
     if let Ok(ov) = overrides.build() {
         builder.overrides(ov);
+    }
+
+    let mut credentials = globset::GlobSetBuilder::new();
+    for g in home.map(credential_globs).unwrap_or_default() {
+        credentials.add(g);
+    }
+    if let Ok(credentials) = credentials.build() {
+        builder.filter_entry(move |entry| !credentials.is_match(entry.path()));
     }
 
     let entries: Mutex<Vec<ScannedEntry>> = Mutex::new(Vec::new());
@@ -253,7 +264,7 @@ mod tests {
     }
 
     fn walk(root: &Path) -> WalkOutcome {
-        walk_root_with_threads(root, &[], HARD_CAP, 1)
+        walk_root_with_threads(root, &[], HARD_CAP, 1, None)
     }
 
     #[test]
@@ -291,6 +302,35 @@ mod tests {
     }
 
     #[test]
+    fn never_lists_credential_stores_in_home() {
+        let root = fixture_root();
+        touch(&root, "a.txt");
+        touch(&root, ".ssh/id_test");
+        touch(&root, ".ssh/agent/socket");
+        touch(&root, ".config/gcloud/creds.db");
+        touch(&root, ".codex/auth.json");
+        touch(&root, ".codex/config.toml");
+        touch(&root, "proj/.docker/Dockerfile");
+        let out = walk_root_with_threads(&root, &[], HARD_CAP, 1, Some(&root));
+        let n = names(&out);
+        for kept in ["a.txt", "config.toml", "Dockerfile"] {
+            assert!(n.iter().any(|x| x == kept), "{kept} missing from {n:?}");
+        }
+        for dropped in [
+            ".ssh",
+            "id_test",
+            "agent",
+            "socket",
+            "gcloud",
+            "creds.db",
+            "auth.json",
+        ] {
+            assert!(!n.iter().any(|x| x == dropped), "{dropped} listed");
+        }
+        let _ = fs::remove_dir_all(&root);
+    }
+
+    #[test]
     fn honours_gitignore() {
         let root = fixture_root();
         fs::create_dir_all(root.join(".git")).unwrap();
@@ -309,7 +349,7 @@ mod tests {
         let root = fixture_root();
         touch(&root, "keep.txt");
         touch(&root, "skip-me.txt");
-        let out = walk_root_with_threads(&root, &["skip-me.txt".to_string()], HARD_CAP, 1);
+        let out = walk_root_with_threads(&root, &["skip-me.txt".to_string()], HARD_CAP, 1, None);
         let n = names(&out);
         assert!(n.contains(&"keep.txt".to_string()));
         assert!(!n.iter().any(|x| x == "skip-me.txt"));
@@ -370,7 +410,7 @@ mod tests {
         for i in 0..20 {
             touch(&root, &format!("f{i}.txt"));
         }
-        let out = walk_root_with_threads(&root, &[], 5, 1);
+        let out = walk_root_with_threads(&root, &[], 5, 1, None);
         assert!(out.cap_reached);
         assert!(out.entries.len() <= 5, "got {} entries", out.entries.len());
         let _ = fs::remove_dir_all(&root);

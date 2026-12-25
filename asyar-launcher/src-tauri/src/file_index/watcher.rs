@@ -59,6 +59,11 @@ pub fn build_exclusion_set(custom_patterns: &[String]) -> GlobSet {
             builder.add(g);
         }
     }
+    if let Some(home) = dirs::home_dir() {
+        for g in crate::files_scope::credential_globs(&home) {
+            builder.add(g);
+        }
+    }
     // Bundle *internals* only — the bundle directory itself stays watchable
     // because the walker indexes it as a leaf entry. Case-insensitive to
     // match the walker's extension comparison.
@@ -434,6 +439,17 @@ mod tests {
             Path::new("/home/u/proj/my-custom-skip/x.txt")
         ));
         assert!(!is_excluded(&set, Path::new("/home/u/proj/src/main.rs")));
+    }
+
+    #[test]
+    fn exclusion_set_drops_credential_stores_in_home_only() {
+        let set = build_exclusion_set(&[]);
+        let home = dirs::home_dir().unwrap();
+        assert!(is_excluded(&set, &home.join(".ssh")));
+        assert!(is_excluded(&set, &home.join(".ssh/agent/socket")));
+        assert!(is_excluded(&set, &home.join(".codex/auth.json")));
+        assert!(!is_excluded(&set, &home.join(".codex/config.toml")));
+        assert!(!is_excluded(&set, &home.join("proj/.docker/Dockerfile")));
     }
 
     #[test]

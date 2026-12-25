@@ -8,7 +8,7 @@ use std::path::Path;
 
 use super::index::{FileIndex, IndexSnapshot};
 
-const SNAPSHOT_VERSION: u32 = 3;
+const SNAPSHOT_VERSION: u32 = 4;
 pub const SNAPSHOT_FILE_NAME: &str = "file_index_snapshot.bin";
 
 #[derive(serde::Serialize, serde::Deserialize)]
