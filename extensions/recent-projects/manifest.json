@@ -1,0 +1,29 @@
+{
+  "id": "local.recent-projects",
+  "name": "Recent Projects",
+  "version": "1.0.0",
+  "description": "Open recent OpenIDEA projects",
+  "author": "xig",
+  "category": "developer-tools",
+  "icon": "assets/icon.png",
+  "type": "extension",
+  "asyarSdk": "^4.23.0",
+  "background": {
+    "main": "dist/worker.js"
+  },
+  "searchable": true,
+  "permissions": ["files:read", "shell:open-path"],
+  "permissionArgs": {
+    "files:read": ["~/Library/Application Support/ai.l0ng.openidea/recent.json"]
+  },
+  "commands": [
+    {
+      "id": "recent",
+      "name": "Recent Projects",
+      "description": "Search recent OpenIDEA projects",
+      "mode": "view",
+      "component": "DefaultView"
+    }
+  ],
+  "platforms": ["macos"]
+}

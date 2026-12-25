@@ -1,0 +1,25 @@
+{
+  "id": "local.my-ip",
+  "name": "My IP",
+  "version": "1.0.0",
+  "description": "Show and copy your local and public IP address",
+  "author": "xig",
+  "category": "utilities",
+  "icon": "icon:globe",
+  "type": "extension",
+  "asyarSdk": "^4.23.0",
+  "permissions": ["network", "shell:spawn", "clipboard:write"],
+  "permissionArgs": {
+    "shell:spawn": ["/sbin/ifconfig"]
+  },
+  "commands": [
+    {
+      "id": "my-ip",
+      "name": "My IP",
+      "description": "Show your local and public IP address",
+      "mode": "view",
+      "component": "DefaultView"
+    }
+  ],
+  "platforms": ["macos"]
+}

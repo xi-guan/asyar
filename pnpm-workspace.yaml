@@ -2,6 +2,7 @@ packages:
   - 'asyar-launcher'
   - 'asyar-sdk'
   - 'asyar-launcher/src/extensions/*'
+  - 'extensions/*'
 
 allowBuilds:
   esbuild: true
