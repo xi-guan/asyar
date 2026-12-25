@@ -1554,6 +1554,8 @@
     "system": {
       "sleep": "Uyku",
       "sleep_desc": "Bilgisayarı uyku moduna al",
+      "sleep_displays": "Ekranları Kapat",
+      "sleep_displays_desc": "Ekranları kapat, bilgisayar çalışmaya devam etsin",
       "hibernate": "Hazırda Beklet",
       "hibernate_desc": "Bilgisayarı hazırda beklet",
       "lock": "Ekranı Kilitle",

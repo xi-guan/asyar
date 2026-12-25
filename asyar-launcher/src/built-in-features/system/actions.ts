@@ -33,6 +33,12 @@ export function systemActionSpecs(os: string): Record<SystemActionId, SystemActi
       description: t('features.system.sleep_desc'),
       icon: 'icon:moon',
     },
+    sleepDisplays: {
+      id: 'sleepDisplays',
+      name: t('features.system.sleep_displays'),
+      description: t('features.system.sleep_displays_desc'),
+      icon: 'icon:moon',
+    },
     hibernate: {
       id: 'hibernate',
       name: t('features.system.hibernate'),

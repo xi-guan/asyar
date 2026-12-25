@@ -156,6 +156,9 @@ impl SystemActionsBackend for LinuxSystemActionsBackend {
     fn run(&self, action: SystemAction) -> Result<(), AppError> {
         match action {
             SystemAction::Sleep => logind_manager_call("Suspend"),
+            SystemAction::SleepDisplays => Err(AppError::Platform(
+                "sleep displays is not available on Linux".into(),
+            )),
             SystemAction::Hibernate => logind_manager_call("Hibernate"),
             SystemAction::Restart => logind_manager_call("Reboot"),
             SystemAction::ShutDown => logind_manager_call("PowerOff"),

@@ -1554,6 +1554,8 @@
     "system": {
       "sleep": "Suspender",
       "sleep_desc": "Colocar o computador em repouso",
+      "sleep_displays": "Desligar as telas",
+      "sleep_displays_desc": "Desligar as telas e manter o computador ligado",
       "hibernate": "Hibernar",
       "hibernate_desc": "Hibernar o computador",
       "lock": "Bloquear tela",

@@ -24,6 +24,7 @@ pub mod windows;
 #[serde(rename_all = "camelCase")]
 pub enum SystemAction {
     Sleep,
+    SleepDisplays,
     Hibernate,
     LockScreen,
     LogOut,
@@ -35,6 +36,7 @@ impl SystemAction {
     pub fn label(&self) -> &'static str {
         match self {
             SystemAction::Sleep => "sleep",
+            SystemAction::SleepDisplays => "sleep displays",
             SystemAction::Hibernate => "hibernate",
             SystemAction::LockScreen => "lock screen",
             SystemAction::LogOut => "log out",

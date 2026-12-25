@@ -123,6 +123,9 @@ impl SystemActionsBackend for WindowsSystemActionsBackend {
     fn run(&self, action: SystemAction) -> Result<(), AppError> {
         match action {
             SystemAction::Sleep => suspend(false),
+            SystemAction::SleepDisplays => Err(AppError::Platform(
+                "sleep displays is not available on Windows".into(),
+            )),
             SystemAction::Hibernate => suspend(true),
             SystemAction::LockScreen => unsafe {
                 LockWorkStation()

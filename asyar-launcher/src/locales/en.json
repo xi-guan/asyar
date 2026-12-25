@@ -1554,6 +1554,8 @@
     "system": {
       "sleep": "Sleep",
       "sleep_desc": "Put the computer to sleep",
+      "sleep_displays": "Sleep Displays",
+      "sleep_displays_desc": "Turn off the displays, keep the computer running",
       "hibernate": "Hibernate",
       "hibernate_desc": "Hibernate the computer",
       "lock": "Lock Screen",

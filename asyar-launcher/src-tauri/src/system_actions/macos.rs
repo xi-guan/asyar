@@ -1,10 +1,11 @@
 //! macOS backend.
 //!
-//! All actions go through Apple's System Events application via AppleScript
+//! Most actions go through Apple's System Events application via AppleScript
 //! rather than private frameworks. This is unrelated to Asyar's read-only
 //! `system_events` subscription service.
 //!
 //! - Sleep uses System Events' native `sleep` command.
+//! - Sleep Displays runs `pmset displaysleepnow`, which needs no consent.
 //! - Lock sends the standard Control-Command-Q shortcut, which performs an
 //!   immediate session lock instead of merely sleeping the display.
 //! - Log out / Restart / Shut down: `osascript` telling System Events —
@@ -51,6 +52,11 @@ fn run_checked(label: &str, cmd: &mut Command) -> Result<(), AppError> {
 
 fn command_for(action: SystemAction) -> Result<Command, AppError> {
     let script = match action {
+        SystemAction::SleepDisplays => {
+            let mut command = Command::new("/usr/bin/pmset");
+            command.arg("displaysleepnow");
+            return Ok(command);
+        }
         SystemAction::Sleep => "tell application \"System Events\" to sleep",
         SystemAction::LockScreen => {
             "tell application \"System Events\" to keystroke \"q\" using {control down, command down}"
@@ -73,6 +79,7 @@ impl SystemActionsBackend for MacSystemActionsBackend {
     fn supported(&self) -> Vec<SystemAction> {
         vec![
             SystemAction::Sleep,
+            SystemAction::SleepDisplays,
             SystemAction::LockScreen,
             SystemAction::LogOut,
             SystemAction::Restart,
@@ -105,6 +112,16 @@ mod tests {
             args(&command),
             vec!["-e", "tell application \"System Events\" to sleep"]
         );
+    }
+
+    #[test]
+    fn sleep_displays_only_turns_the_displays_off() {
+        assert!(MacSystemActionsBackend::new()
+            .supported()
+            .contains(&SystemAction::SleepDisplays));
+        let command = command_for(SystemAction::SleepDisplays).expect("sleep displays command");
+        assert_eq!(command.get_program(), "/usr/bin/pmset");
+        assert_eq!(args(&command), vec!["displaysleepnow"]);
     }
 
     #[test]

@@ -1554,6 +1554,8 @@
     "system": {
       "sleep": "睡眠",
       "sleep_desc": "让电脑进入睡眠",
+      "sleep_displays": "关闭显示器",
+      "sleep_displays_desc": "只关闭显示器, 电脑继续运行",
       "hibernate": "休眠",
       "hibernate_desc": "让电脑休眠",
       "lock": "锁定屏幕",

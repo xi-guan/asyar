@@ -59,6 +59,15 @@ describe('system command registration', () => {
     expect(regs.map((r) => r.id)).toEqual(['sleep', 'lockScreen']);
   });
 
+  it('registers Sleep Displays under its own name', async () => {
+    vi.mocked(commands.systemActionsSupported).mockResolvedValue(['sleepDisplays']);
+
+    await registerSystemCommands();
+
+    const [, regs] = vi.mocked(commands.replaceDynamicCommandsBuiltin).mock.calls[0];
+    expect(regs.map((r) => [r.id, r.name])).toEqual([['sleepDisplays', 'Sleep Displays']]);
+  });
+
   it('names the session action Sign Out on Windows and Log Out elsewhere', async () => {
     vi.mocked(commands.systemActionsSupported).mockResolvedValue(['logOut']);
 

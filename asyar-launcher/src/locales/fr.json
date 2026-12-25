@@ -1554,6 +1554,8 @@
     "system": {
       "sleep": "Veille",
       "sleep_desc": "Mettre l'ordinateur en veille",
+      "sleep_displays": "Éteindre les écrans",
+      "sleep_displays_desc": "Éteindre les écrans sans mettre l'ordinateur en veille",
       "hibernate": "Veille prolongée",
       "hibernate_desc": "Mettre l'ordinateur en veille prolongée",
       "lock": "Verrouiller l'écran",

@@ -731,7 +731,7 @@ export type SyncRunReport = {
 	pushFailure: SyncPushFailure | null,
 };
 
-export type SystemAction = "sleep" | "hibernate" | "lockScreen" | "logOut" | "restart" | "shutDown";
+export type SystemAction = "sleep" | "sleepDisplays" | "hibernate" | "lockScreen" | "logOut" | "restart" | "shutDown";
 
 // Per-item tier classification result, returned by `classify_many`.
 export type TierResult = {
