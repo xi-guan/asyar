@@ -33,6 +33,7 @@ export interface CompactSyncDeps {
   getIsSearchLoading: () => boolean;
   getCurrentDiagnosticSeverity: () => import('asyar-sdk/contracts').FeedbackSeverity | null;
   getLastCompletedQuery: () => string | null;
+  getDialogOpen: () => boolean;
 }
 
 export class CompactSyncService {
@@ -67,6 +68,7 @@ export class CompactSyncService {
       activeContext: this.#deps.getActiveContext(),
       localSearchValue: this.#deps.getLocalSearchValue(),
       searchExpandSticky: this.searchExpandSticky,
+      dialogOpen: this.#deps.getDialogOpen(),
     });
   }
 
@@ -159,7 +161,7 @@ export class CompactSyncService {
    */
   resetToCompactIfConfigured(): void {
     this.compactExpanded = false;
-    if (this.#deps.getLaunchView() !== 'compact') return;
+    if (this.#deps.getLaunchView() !== 'compact' || this.#deps.getDialogOpen()) return;
     this.#shrinkToCompactNow('reset-to-compact');
   }
 

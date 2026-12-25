@@ -74,6 +74,28 @@ describe('permissionConsentService', () => {
     await expect(second).resolves.toBe(false);
   });
 
+  it('ensureConsent shares one dialog between repeated calls for the same extension', async () => {
+    checkExtensionConsent.mockResolvedValue({
+      needsConsent: true,
+      declaredPermissions: ['network'],
+      declaredArgs: {},
+      consented: null,
+      declaredRuntimes: [],
+    });
+    const calls = [1, 2, 3].map(() =>
+      permissionConsentService.ensureConsent('ext.a', 'A', 'review'),
+    );
+    await vi.waitFor(() => expect(permissionConsentService.activeRequest).not.toBeNull());
+    permissionConsentService.onDeclined();
+    await expect(Promise.all(calls)).resolves.toEqual([false, false, false]);
+    expect(permissionConsentService.activeRequest).toBeNull();
+
+    const again = permissionConsentService.ensureConsent('ext.a', 'A', 'review');
+    await vi.waitFor(() => expect(permissionConsentService.activeRequest).not.toBeNull());
+    permissionConsentService.onDeclined();
+    await expect(again).resolves.toBe(false);
+  });
+
   it('ensureConsent skips the prompt when consent already covers', async () => {
     checkExtensionConsent.mockResolvedValue({
       needsConsent: false,

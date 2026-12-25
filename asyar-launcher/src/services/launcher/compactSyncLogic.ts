@@ -23,6 +23,7 @@ export interface CompactIdleInputs {
   activeContext: unknown;
   localSearchValue: string;
   searchExpandSticky: boolean;
+  dialogOpen: boolean;
 }
 
 /**
@@ -52,6 +53,7 @@ export function isCompactIdle(i: CompactIdleInputs): boolean {
     !i.compactExpanded &&
     !i.activeView &&
     !i.activeContext &&
+    !i.dialogOpen &&
     (!i.localSearchValue || !i.searchExpandSticky)
   );
 }

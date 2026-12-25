@@ -50,12 +50,14 @@ class PermissionConsentService {
   consentVersion = $state(0);
 
   private queue: QueuedRequest[] = [];
+  private pending = new Map<string, Promise<boolean>>();
   private activeResolver: ((accepted: boolean) => void) | null = null;
 
   reset(): void {
     this.activeRequest = null;
     this.needsReview = [];
     this.queue = [];
+    this.pending.clear();
     this.activeResolver = null;
   }
 
@@ -101,7 +103,21 @@ class PermissionConsentService {
    * unconsented permissions, so failing open here only affects UX, not
    * enforcement.
    */
-  async ensureConsent(
+  ensureConsent(
+    extensionId: string,
+    extensionName: string,
+    reason: ConsentReason,
+  ): Promise<boolean> {
+    const pending = this.pending.get(extensionId);
+    if (pending) return pending;
+    const check = this.checkAndPrompt(extensionId, extensionName, reason).finally(() => {
+      if (this.pending.get(extensionId) === check) this.pending.delete(extensionId);
+    });
+    this.pending.set(extensionId, check);
+    return check;
+  }
+
+  private async checkAndPrompt(
     extensionId: string,
     extensionName: string,
     reason: ConsentReason,

@@ -26,6 +26,8 @@
   import { feedbackService } from '../services/feedback/feedbackService.svelte';
   import { logService } from '../services/log/logService';
   import { shellConsentService } from '../services/shell/shellConsentService.svelte';
+  import { permissionConsentService } from '../services/extension/permissionConsentService.svelte';
+  import { lanDevicePickerService } from '../services/network/lanDevicePickerService.svelte';
   import ShellConsentDialog from '../components/shell/ShellConsentDialog.svelte';
   import { actionService } from '../services/action/actionService.svelte';
   import { actionShortcuts } from '../services/action/actionShortcuts';
@@ -41,7 +43,7 @@
   import { crashPromptState } from '../services/feedback/crashPromptState.svelte';
   import UsageSharePrompt from '../components/feedback/UsageSharePrompt.svelte';
   import { usageSharePromptState } from '../services/feedback/usageSharePromptState.svelte';
-  import { recordActiveDay } from '../lib/ipc/commands';
+  import { recordActiveDay, showWindow } from '../lib/ipc/commands';
   import { getCurrentWindow } from '@tauri-apps/api/window';
   import { authService } from '../services/auth/authService.svelte';
   import { runWhenIdle } from '../lib/idle';
@@ -51,6 +53,8 @@
   import { appListen } from '../lib/ipc/bridgeEvents';
   import RequiredPreferencesView from '../components/settings/RequiredPreferencesView.svelte';
   import { preferencesPromptStore } from '../services/extension/preferencesPromptStore.svelte';
+
+  document.documentElement.dataset.window = 'launcher';
 
   // Instantiate the controller
   const controller = new LauncherController();
@@ -107,6 +111,16 @@
       return severity === 'progress' ? null : (severity ?? null);
     },
     getLastCompletedQuery: () => searchOrchestrator.lastCompletedQuery,
+    getDialogOpen: () =>
+      !!(
+        permissionConsentService.activeRequest ||
+        shellConsentService.activeRequest ||
+        lanDevicePickerService.activePicker ||
+        feedbackService.activeDialog
+      ),
+  });
+  $effect(() => {
+    if (permissionConsentService.activeRequest) void showWindow();
   });
   registerCompactSyncService(compactSync);
   const isCompactIdle = $derived(compactSync.isCompactIdle);

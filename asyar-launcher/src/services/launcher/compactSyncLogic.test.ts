@@ -27,7 +27,12 @@ const compactDefaults: CompactIdleInputs = {
   activeContext: null,
   localSearchValue: '',
   searchExpandSticky: false,
+  dialogOpen: false,
 };
+
+it('isCompactIdle is false while a dialog is open, so the dialog is not clipped', () => {
+  expect(isCompactIdle({ ...compactDefaults, dialogOpen: true })).toBe(false);
+});
 
 describe('isSearchSettled', () => {
   it('returns true when severity is "error" (sticky error → settled outcome)', () => {

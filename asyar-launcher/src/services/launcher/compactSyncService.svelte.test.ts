@@ -30,6 +30,7 @@ interface MutableDeps {
   isSearchLoading: boolean;
   currentDiagnosticSeverity: import('asyar-sdk/contracts').FeedbackSeverity | null;
   lastCompletedQuery: string | null;
+  dialogOpen: boolean;
 }
 
 function makeDeps(overrides: Partial<MutableDeps> = {}): {
@@ -45,6 +46,7 @@ function makeDeps(overrides: Partial<MutableDeps> = {}): {
     isSearchLoading: false,
     currentDiagnosticSeverity: null,
     lastCompletedQuery: null,
+    dialogOpen: false,
     ...overrides,
   };
   const deps: CompactSyncDeps = {
@@ -57,6 +59,7 @@ function makeDeps(overrides: Partial<MutableDeps> = {}): {
     getIsSearchLoading: () => state.isSearchLoading,
     getCurrentDiagnosticSeverity: () => state.currentDiagnosticSeverity,
     getLastCompletedQuery: () => state.lastCompletedQuery,
+    getDialogOpen: () => state.dialogOpen,
   };
   return { state, deps };
 }
@@ -319,4 +322,11 @@ describe('CompactSyncService.applyLauncherHeight', () => {
     });
     expect(confirmCalls()).toHaveLength(1);
   });
+});
+
+it('resetToCompactIfConfigured keeps the full height while a dialog is open', () => {
+  vi.mocked(invoke).mockReset().mockResolvedValue(undefined);
+  const { deps } = makeDeps({ dialogOpen: true });
+  new CompactSyncService(deps).resetToCompactIfConfigured();
+  expect(invoke).not.toHaveBeenCalled();
 });
