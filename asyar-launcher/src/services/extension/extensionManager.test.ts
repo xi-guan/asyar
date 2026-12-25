@@ -196,8 +196,13 @@ vi.mock('../../lib/ipc/commands', async () => {
 vi.mock('../../built-in-features/agents/dispatch', () => ({
   dispatchAgentCommand: vi.fn(async () => {}),
 }));
+vi.mock('../../lib/ipc/iframeLifecycleCommands', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../lib/ipc/iframeLifecycleCommands')>()),
+  restoreWorkers: vi.fn().mockResolvedValue([]),
+}));
 
 // Import dependencies that we need to use vi.mocked on
+import { restoreWorkers } from '../../lib/ipc/iframeLifecycleCommands';
 import { isBuiltInFeature } from './extensionDiscovery';
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
@@ -259,6 +264,24 @@ describe('ExtensionManager Characterization Tests', () => {
       // (see beforeEach above) — hence the count captured there must be
       // non-zero.
       expect(actionForwarderCalledCount).toBeGreaterThan(0);
+    });
+  });
+
+  describe('reloadExtensions()', () => {
+    it('mounts workers of newly loaded background extensions after the reload', async () => {
+      await extensionManager.reloadExtensions();
+
+      expect(restoreWorkers).toHaveBeenCalledTimes(1);
+      expect(vi.mocked(restoreWorkers).mock.invocationCallOrder[0]).toBeGreaterThan(
+        vi.mocked(extensionLoaderService.loadAllExtensions).mock.invocationCallOrder[0],
+      );
+    });
+
+    it('still resolves when mounting workers fails', async () => {
+      vi.mocked(restoreWorkers).mockRejectedValueOnce(new Error('boom'));
+
+      await expect(extensionManager.reloadExtensions()).resolves.toBeUndefined();
+      expect(logService.warn).toHaveBeenCalledWith(expect.stringContaining('boom'));
     });
   });
 

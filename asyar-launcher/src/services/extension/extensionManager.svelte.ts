@@ -54,6 +54,7 @@ import {
   getBuiltinDynamicDispatcher,
   isBuiltinDynamicExtension,
 } from './builtinDynamicDispatchers';
+import { restoreWorkers } from '../../lib/ipc/iframeLifecycleCommands';
 
 /**
  * Manages application extensions
@@ -443,7 +444,7 @@ export class ExtensionManager implements IExtensionManager {
   }
 
   async reloadExtensions(): Promise<void> {
-    return this.trackReload(async () => {
+    await this.trackReload(async () => {
       logService.info('Explicitly reloading extensions...');
       try {
         // Clear existing commands first
@@ -469,6 +470,9 @@ export class ExtensionManager implements IExtensionManager {
         logService.error(`Failed to reload extensions: ${e}`);
         throw e;
       }
+    });
+    await restoreWorkers().catch((e) => {
+      logService.warn(`Failed to mount workers after reload: ${e}`);
     });
   }
 
