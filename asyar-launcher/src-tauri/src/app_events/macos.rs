@@ -25,7 +25,7 @@ use crate::app_events::{AppEvent, AppEventsHub, AppEventsWatcher, AppPresenceQue
 use crate::error::AppError;
 use block2::Block;
 use log::info;
-use objc2::rc::Retained;
+use objc2::rc::{autoreleasepool, Retained};
 use objc2::runtime::AnyObject;
 use objc2_app_kit::{NSRunningApplication, NSWorkspace};
 use objc2_foundation::{ns_string, NSNotification, NSOperationQueue, NSString};
@@ -181,7 +181,7 @@ pub struct MacPresenceQuery;
 
 impl AppPresenceQuery for MacPresenceQuery {
     fn is_running(&self, bundle_id: &str) -> bool {
-        unsafe {
+        autoreleasepool(|_| unsafe {
             let workspace = NSWorkspace::sharedWorkspace();
             let apps = workspace.runningApplications();
             for i in 0..apps.count() {
@@ -192,17 +192,72 @@ impl AppPresenceQuery for MacPresenceQuery {
                     }
                 }
             }
-        }
-        false
+            false
+        })
     }
 
     fn running_keys(&self) -> std::collections::HashSet<String> {
-        unsafe {
+        autoreleasepool(|_| unsafe {
             let apps = NSWorkspace::sharedWorkspace().runningApplications();
             (0..apps.count())
                 .filter_map(|i| apps.objectAtIndex(i).bundleIdentifier())
                 .map(|bid| nsstring_to_string(&bid))
                 .collect()
-        }
+        })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[repr(C)]
+    #[derive(Default)]
+    struct MallocStatistics {
+        blocks_in_use: u32,
+        size_in_use: usize,
+        max_size_in_use: usize,
+        size_allocated: usize,
+    }
+
+    extern "C" {
+        fn malloc_zone_statistics(zone: *mut std::ffi::c_void, stats: *mut MallocStatistics);
+    }
+
+    fn heap_in_use() -> usize {
+        let mut stats = MallocStatistics::default();
+        unsafe { malloc_zone_statistics(std::ptr::null_mut(), &mut stats) };
+        stats.size_in_use
+    }
+
+    fn smallest_batch_growth(query: fn()) -> usize {
+        std::thread::spawn(move || {
+            query();
+            (0..5)
+                .map(|_| {
+                    let before = heap_in_use();
+                    (0..200).for_each(|_| query());
+                    heap_in_use().saturating_sub(before)
+                })
+                .min()
+                .unwrap()
+        })
+        .join()
+        .unwrap()
+    }
+
+    #[test]
+    fn presence_queries_release_their_objects_off_the_main_thread() {
+        const LIMIT: usize = 32 * 1024;
+        let keys = smallest_batch_growth(|| {
+            MacPresenceQuery.running_keys();
+        });
+        let single = smallest_batch_growth(|| {
+            MacPresenceQuery.is_running("org.asyar.not-running");
+        });
+        assert!(
+            keys < LIMIT && single < LIMIT,
+            "kept running_keys={keys} is_running={single} bytes"
+        );
     }
 }
