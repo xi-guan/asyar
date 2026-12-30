@@ -24,6 +24,7 @@
       },
       {
         "label": "hud",
+        "create": false,
         "url": "/hud",
         "title": "Asyar HUD",
         "width": 360,
@@ -40,6 +41,7 @@
       },
       {
         "label": "snap-guides",
+        "create": false,
         "url": "/snap-guides",
         "title": "Asyar Snap Guides",
         "width": 1,

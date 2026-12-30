@@ -2,7 +2,7 @@
 //! of the active monitor that shows a brief confirmation message.
 //!
 //! The HUD lives in its own Tauri webview window (label `"hud"`), which is
-//! pre-declared in `tauri.conf.json` with `visible: false`. The frontend
+//! declared in `tauri.conf.json` with `visible: false`. The frontend
 //! requests a HUD via the `show_hud` command; this module positions the
 //! window, emits the title to the HUD's Svelte route via the `hud:show`
 //! event, shows the window, and schedules an auto-hide.

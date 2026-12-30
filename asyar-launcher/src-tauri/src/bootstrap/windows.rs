@@ -200,6 +200,28 @@ pub fn init_tray(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>>
     Ok(())
 }
 
+/// Returns the overlay window `label`, building it from its `create: false`
+/// entry in `tauri.conf.json` when it does not exist.
+pub fn overlay_window<R: tauri::Runtime>(
+    app: &tauri::AppHandle<R>,
+    label: &str,
+) -> Result<tauri::WebviewWindow<R>, crate::error::AppError> {
+    use crate::error::AppError;
+    if let Some(window) = app.get_webview_window(label) {
+        return Ok(window);
+    }
+    let config = app
+        .config()
+        .app
+        .windows
+        .iter()
+        .find(|w| w.label == label)
+        .ok_or_else(|| AppError::NotFound(format!("{label} window config")))?;
+    tauri::WebviewWindowBuilder::from_config(app, config)
+        .and_then(|builder| builder.build())
+        .map_err(|e| AppError::Platform(format!("create {label} window: {e}")))
+}
+
 /// Configures native windows, vibrancy, placement, and prewarms geometry.
 pub fn init_windows(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
     let handle = app.app_handle();
@@ -262,13 +284,14 @@ pub fn init_windows(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Erro
     let panel =
         crate::platform::macos::setup_spotlight_window(&window, handle, initial_theme_pref)?;
 
-    // Convert HUD window into NSPanel on macOS
-    #[cfg(target_os = "macos")]
-    if let Some(hud_window) =
-        handle.get_webview_window(crate::hud_window::service::HUD_WINDOW_LABEL)
-    {
-        if let Err(e) = crate::platform::macos::setup_hud_window(&hud_window) {
-            log::warn!("[hud] setup_hud_window failed: {e}");
+    // building a webview inside a sync command deadlocks WebView2, so only macOS defers these
+    #[cfg(not(target_os = "macos"))]
+    for label in [
+        crate::hud_window::service::HUD_WINDOW_LABEL,
+        crate::snap_guides::service::SNAP_GUIDES_WINDOW_LABEL,
+    ] {
+        if let Err(e) = overlay_window(handle, label) {
+            log::warn!("[{label}] window creation failed: {e}");
         }
     }
 
@@ -765,5 +788,41 @@ mod theme_preference_str_tests {
             parse_theme_preference_str("hot-pink"),
             ThemePreference::System
         );
+    }
+}
+
+#[cfg(test)]
+mod overlay_window_tests {
+    use super::overlay_window;
+    use crate::hud_window::service::HUD_WINDOW_LABEL;
+    use crate::snap_guides::service::SNAP_GUIDES_WINDOW_LABEL;
+    use tauri::test::{mock_builder, mock_context, noop_assets};
+    use tauri::utils::config::WindowConfig;
+    use tauri::Manager;
+
+    fn overlay_configs() -> Vec<WindowConfig> {
+        let conf: serde_json::Value =
+            serde_json::from_str(include_str!("../../tauri.conf.json")).unwrap();
+        let windows: Vec<WindowConfig> =
+            serde_json::from_value(conf["app"]["windows"].clone()).unwrap();
+        windows
+            .into_iter()
+            .filter(|w| [HUD_WINDOW_LABEL, SNAP_GUIDES_WINDOW_LABEL].contains(&w.label.as_str()))
+            .collect()
+    }
+
+    #[test]
+    fn overlays_are_absent_at_startup_and_built_once_on_demand() {
+        let mut context = mock_context(noop_assets());
+        context.config_mut().app.windows = overlay_configs();
+        let app = mock_builder().build(context).unwrap();
+
+        for label in [HUD_WINDOW_LABEL, SNAP_GUIDES_WINDOW_LABEL] {
+            assert!(app.get_webview_window(label).is_none(), "{label}");
+            overlay_window(app.handle(), label).unwrap();
+            overlay_window(app.handle(), label).unwrap();
+            assert!(app.get_webview_window(label).is_some(), "{label}");
+        }
+        assert!(overlay_window(app.handle(), "undeclared").is_err());
     }
 }

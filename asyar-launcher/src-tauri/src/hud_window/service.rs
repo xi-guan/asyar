@@ -1,9 +1,11 @@
 //! HUD service — orchestrates window positioning, content emission, and
 //! the auto-hide timer.
 //!
-//! The HUD window is pre-declared in `tauri.conf.json` (label `"hud"`,
-//! transparent, decorations off, alwaysOnTop, initially hidden). This
-//! module owns the runtime lifecycle.
+//! The HUD window is declared in `tauri.conf.json` (label `"hud"`,
+//! transparent, decorations off, alwaysOnTop, initially hidden). On macOS it
+//! is built on first use, then kept: destroying a window after `to_panel()`
+//! throws, because the class swap drops WebKit's KVO registrations. Elsewhere
+//! it is built at startup. This module owns the runtime lifecycle.
 
 use std::sync::atomic::Ordering;
 use std::time::Duration;
@@ -29,6 +31,19 @@ pub const HUD_WINDOW_LABEL: &str = "hud";
 /// pre-dance behavior: a possibly-stale frame, this many ms late.
 #[cfg(target_os = "macos")]
 const REVEAL_FALLBACK_MS: u64 = 250;
+
+fn get_or_create_window(app: &AppHandle) -> Result<tauri::WebviewWindow, AppError> {
+    #[cfg(target_os = "macos")]
+    let created = app.get_webview_window(HUD_WINDOW_LABEL).is_none();
+    let window = crate::bootstrap::windows::overlay_window(app, HUD_WINDOW_LABEL)?;
+    #[cfg(target_os = "macos")]
+    if created {
+        if let Err(e) = crate::platform::macos::setup_hud_window(&window) {
+            log::warn!("[hud] setup_hud_window failed: {e}");
+        }
+    }
+    Ok(window)
+}
 
 /// Show the HUD with the given title.
 ///
@@ -60,9 +75,7 @@ pub fn show(
     spinning: bool,
     anchor: Option<[f64; 2]>,
 ) -> Result<Option<[f64; 2]>, AppError> {
-    let window = app
-        .get_webview_window(HUD_WINDOW_LABEL)
-        .ok_or_else(|| AppError::NotFound("hud window".to_string()))?;
+    let window = get_or_create_window(app)?;
 
     let state = app.state::<HudState>();
     let reveal_gen = state.reveal_gen.fetch_add(1, Ordering::SeqCst) + 1;

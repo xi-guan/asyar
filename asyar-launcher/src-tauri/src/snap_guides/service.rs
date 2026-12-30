@@ -20,9 +20,7 @@ pub fn show<R: Runtime>(
     origin: (f64, f64),
     size: (f64, f64),
 ) -> Result<(), AppError> {
-    let window = app
-        .get_webview_window(SNAP_GUIDES_WINDOW_LABEL)
-        .ok_or_else(|| AppError::NotFound("snap-guides window".to_string()))?;
+    let window = crate::bootstrap::windows::overlay_window(app, SNAP_GUIDES_WINDOW_LABEL)?;
 
     #[cfg(target_os = "windows")]
     crate::platform::windows::passive_overlay::show(&window, origin, size)?;
@@ -49,14 +47,17 @@ pub fn show<R: Runtime>(
     Ok(())
 }
 
-/// Hides the guide window and clears the remembered state, so a fresh drag
+/// Hides the guide window (macOS destroys it, to hold no WebKit process
+/// between drags) and clears the remembered state, so a fresh drag
 /// later doesn't briefly flash the previous drag's guide positions before
 /// its first `set_state` call lands.
 pub fn hide<R: Runtime>(app: &AppHandle<R>) -> Result<(), AppError> {
     if let Some(window) = app.get_webview_window(SNAP_GUIDES_WINDOW_LABEL) {
         #[cfg(target_os = "windows")]
         crate::platform::windows::passive_overlay::hide(&window)?;
-        #[cfg(not(target_os = "windows"))]
+        #[cfg(target_os = "macos")]
+        let _ = window.destroy();
+        #[cfg(not(any(target_os = "windows", target_os = "macos")))]
         let _ = window.hide();
     }
     if let Some(state) = app.try_state::<SnapGuidesState>() {

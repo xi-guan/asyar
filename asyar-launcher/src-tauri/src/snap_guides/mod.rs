@@ -1,9 +1,9 @@
 //! The full-screen dashed guide lines shown while dragging the launcher near
 //! a snap point.
 //!
-//! Modeled directly on [`crate::hud_window`]: a pre-declared Tauri window
+//! Modeled directly on [`crate::hud_window`]: a Tauri window declared in config
 //! (label `"snap-guides"`, `tauri.conf.json`), transparent, click-through,
-//! always-on-top, `visible: false` at startup. [`crate::launcher_placement::service`]
+//! always-on-top, `visible: false` until shown. [`crate::launcher_placement::service`]
 //! drives it from the registered [`crate::window_drag`] move-adjuster —
 //! nothing here calls into `window_drag` or `launcher_placement`; this
 //! module only knows how to show/hide/paint itself.
