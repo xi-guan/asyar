@@ -40,6 +40,7 @@ describe('ExtensionBridge key forwarder: action shortcuts', () => {
       configurable: true,
     });
     await import('./ExtensionBridge');
+    vi.mocked(window.addEventListener).mockRestore();
   });
 
   afterEach(() => {
