@@ -138,7 +138,7 @@ export const THEME_VAR_NAMES: readonly string[] = [
  *                 An icon tile a theme grew to 40px breaks every row it sits in.
  *   --font-size-* same reasoning, plus the launcher's fixed 480px height leaves
  *                 no slack for a theme that scales type up.
- *   --tracking-*  tracking is drawn to fit Satoshi at these exact sizes.
+ *   --tracking-*  tracking is drawn to fit the UI face at these exact sizes.
  *   --ease-*      the four curves ARE the motion language. A theme may retime
  *                 the app via --dur-*, which is allowed through, but a theme
  *                 that swaps in `linear` or a bouncing curve stops being a

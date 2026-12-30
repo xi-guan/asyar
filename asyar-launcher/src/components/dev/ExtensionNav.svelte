@@ -109,7 +109,7 @@
     border-radius: var(--radius-xs);
     font-family: var(--font-mono);
     font-size: var(--font-size-2xs);
-    font-weight: 700;
+    font-weight: var(--font-weight-medium);
     text-align: center;
     line-height: 14px;
   }

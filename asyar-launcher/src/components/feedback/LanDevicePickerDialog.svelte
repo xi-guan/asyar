@@ -260,7 +260,7 @@
     font-family: var(--font-mono);
     font-size: var(--font-size-md);
     color: var(--text-primary);
-    font-weight: 600;
+    font-weight: var(--font-weight-medium);
   }
   .target-label {
     font-size: var(--font-size-sm);

@@ -721,7 +721,7 @@
     gap: var(--space-2);
     flex: 1;
     overflow: hidden;
-    font-family: monospace;
+    font-family: var(--font-mono);
     font-size: var(--font-size-xs);
   }
 

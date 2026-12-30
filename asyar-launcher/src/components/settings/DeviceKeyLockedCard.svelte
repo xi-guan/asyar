@@ -516,7 +516,7 @@
 
   .word-text {
     font-size: var(--font-size-base);
-    font-weight: 600;
+    font-weight: var(--font-weight-medium);
     font-family: var(--font-mono);
     color: var(--text-primary);
   }

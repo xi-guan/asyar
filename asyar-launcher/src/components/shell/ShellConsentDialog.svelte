@@ -207,7 +207,7 @@
   .terminal-title {
     font-family: var(--font-mono);
     font-size: var(--font-size-2xs);
-    font-weight: 600;
+    font-weight: var(--font-weight-medium);
     color: var(--text-tertiary);
     text-transform: uppercase;
     letter-spacing: 0.05em;

@@ -96,7 +96,7 @@
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
     font-size: var(--font-size-lg);
-    font-weight: 600;
+    font-weight: var(--font-weight-medium);
     color: var(--text-primary);
   }
 

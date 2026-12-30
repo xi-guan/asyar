@@ -45,7 +45,7 @@
     flex-shrink: 0;
   }
   .info-chip-label {
-    font-weight: 600;
+    font-weight: var(--font-weight-medium);
     color: var(--text-primary);
     min-width: 0;
     overflow: hidden;

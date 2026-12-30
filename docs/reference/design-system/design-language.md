@@ -371,24 +371,20 @@ surface reads as separate. Alignment is (Signature 2).
 
 | Role                                  | Face           | Token         |
 | ------------------------------------- | -------------- | ------------- |
-| Everything the user reads as language | Satoshi        | `--font-ui`   |
+| Everything the user reads as language | System UI face | `--font-ui`   |
 | Everything the user reads as data     | JetBrains Mono | `--font-mono` |
 
-**Satoshi, on every platform, including macOS.** This reverses a long-standing
-decision to fall back to San Francisco on macOS. The reasoning is simple: a
-design language and "use the OS default font" are mutually exclusive claims. San
-Francisco is a superb typeface and it makes Asyar look exactly like every other
-Mac app, on the platform where most of its users are. Satoshi is geometric,
-slightly warm, and has an unusually confident lowercase `a` and `g` — it reads
-as _drawn_ rather than _specified_.
+**The system face, in every window.** Satoshi was used here before. It has no
+CJK glyphs, so a line of mixed Chinese and English was set in two unrelated
+faces with different weights, and the settings window used the system face
+anyway. The system face covers both scripts with matching weights.
 
-The cost is real and is paid explicitly: Satoshi has lighter stems than SF at
-11–13px, so the app sets `-webkit-font-smoothing: antialiased` and
+The app sets `-webkit-font-smoothing: antialiased` and
 `text-rendering: optimizeLegibility` globally, and never uses weight 400 below
 `--font-size-sm` on a translucent ground.
 
-**Tracking is a token, not a judgement call.** Satoshi is drawn a little wide
-for dense UI, so display sizes are pulled tight and small text is left alone:
+**Tracking is a token, not a judgement call.** Display sizes are pulled
+tight and small text is left alone:
 
 | Token                | Value      | Where                                    |
 | -------------------- | ---------- | ---------------------------------------- |
@@ -404,7 +400,7 @@ emphatic, and 700 reads as shouting.
 
 **Mono means aligned, not technical.** Reach for `--font-mono` when characters
 need to line up or be read individually — a hash, a path, a duration in a table
-column. A version number in a sentence stays in Satoshi. All mono carries
+column. A version number in a sentence stays in the UI face. All mono carries
 `font-variant-numeric: tabular-nums`.
 
 ### Voice
@@ -730,8 +726,8 @@ Three tiers. If you want a fourth, you want a different layout.
 | Token              | Composited contrast (dark / light) | For                                         |
 | ------------------ | ---------------------------------- | ------------------------------------------- |
 | `--text-primary`   | 15.3:1 / 14.4:1                    | Headings, labels, the content they came for |
-| `--text-secondary` | 5.9:1 / 5.2:1                      | Subtitles, metadata, supporting detail      |
-| `--text-tertiary`  | 3.8:1 / 3.4:1                      | Placeholders, hints, timestamps             |
+| `--text-secondary` | 7.6:1 / 6.4:1                      | Subtitles, metadata, supporting detail      |
+| `--text-tertiary`  | 5.7:1 / 4.7:1                      | Placeholders, hints, timestamps             |
 
 The tertiary tier was raised by this specification — it previously composited to
 2.7:1, below the 3:1 floor for incidental text, which made timestamps and
@@ -918,7 +914,7 @@ highest-contrast text on screen, and the only place tracking is pulled tight.
 
 - **The query is level 0 in the type hierarchy and nothing else may match it.**
   20px (`--font-size-2xl`), weight 500, `--tracking-tight`. Not 600: at 20px,
-  Satoshi at 600 reads as a heading, and the field is not a heading — it is
+  600 reads as a heading, and the field is not a heading — it is
   editable text and must look editable.
 - **The caret is the accent.** It is the only element in the UI that moves on
   its own, which makes it the candidate whenever the user is typing.

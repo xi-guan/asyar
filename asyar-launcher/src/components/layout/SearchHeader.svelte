@@ -505,7 +505,7 @@
      scale from every other string on screen, and the only place tracking is
      pulled tight.
 
-     Weight drops from 600 to 500: at 20px, Satoshi at 600 reads as a heading
+     Weight drops from 600 to 500: at 20px, 600 reads as a heading
      rather than as an editable field, and the launcher is not a document.
      The caret is the accent rather than a muted grey — it is the only part of
      the UI that moves on its own, so it is the one thing lit while typing. */

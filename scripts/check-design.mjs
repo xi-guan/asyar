@@ -198,6 +198,12 @@ const LINE_RULES = [
     fix: 'Use the stacking scale: var(--z-base|raised|footer|dropdown|floating|header|overlay|portal).',
   },
   {
+    id: 'raw-font-family',
+    test: (line) => /^\s*font-family\s*:(?!\s*(?:var\(--font-(?:ui|mono)\)|inherit))/.exec(line),
+    message: 'font named by hand — the app has one UI face and one mono face',
+    fix: 'Use var(--font-ui) or var(--font-mono).',
+  },
+  {
     id: 'stale-a11y-ignore',
     test: (line) => /svelte-ignore\s+a11y-/.exec(line),
     message:
@@ -237,7 +243,10 @@ for (const file of files) {
     if (suppressed(lines, i)) return;
     for (const rule of LINE_RULES) {
       // style.css defines the scales, so it is allowed to contain raw values.
-      if (file === TOKENS_FILE && ['raw-px', 'hardcoded-color', 'bare-z-index'].includes(rule.id)) {
+      if (
+        file === TOKENS_FILE &&
+        ['raw-px', 'hardcoded-color', 'bare-z-index', 'raw-font-family'].includes(rule.id)
+      ) {
         continue;
       }
       const hit = rule.test(line);
@@ -299,6 +308,26 @@ for (const file of files) {
         fix: `Use var(${fill[1]}-fill) for a filled surface. The voice value is deliberately too light to carry white text.`,
       },
       fill[0].trim().slice(0, 100),
+    );
+  }
+
+  // JetBrains Mono ships in 400 and 500 only, so anything heavier is smeared
+  // by the browser. Block-scoped: each declaration is legitimate alone.
+  for (const m of text.matchAll(/\{([^{}]*)\}/g)) {
+    if (!/font-family\s*:\s*var\(--font-mono\)/.test(m[1])) continue;
+    const heavy = /font-weight\s*:\s*(?:[6-9]00|bold|var\(--font-weight-semibold\))/.exec(m[1]);
+    if (!heavy) continue;
+    const line = text.slice(0, m.index + m[0].indexOf(heavy[0])).split('\n').length;
+    if (suppressed(lines, line - 1)) continue;
+    record(
+      file,
+      line,
+      {
+        id: 'faux-bold-mono',
+        message: 'mono text heavier than 500 — that weight is not shipped, so the browser fakes it',
+        fix: 'Use font-weight: var(--font-weight-medium).',
+      },
+      heavy[0],
     );
   }
 

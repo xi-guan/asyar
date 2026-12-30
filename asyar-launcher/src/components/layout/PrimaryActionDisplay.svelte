@@ -53,13 +53,7 @@
 
 {#if primaryActionLabel}
   {#if onclick}
-    <BottomBarButton
-      label={primaryActionLabel}
-      keyHint={keyHints}
-      {disabled}
-      {onclick}
-      class="primary-action-button"
-    />
+    <BottomBarButton label={primaryActionLabel} keyHint={keyHints} {disabled} {onclick} />
   {:else}
     <div
       class="flex items-center justify-end pl-3 text-[var(--text-secondary)] gap-[var(--space-3)]"
@@ -72,9 +66,3 @@
     </div>
   {/if}
 {/if}
-
-<style>
-  :global(.primary-action-button .label) {
-    color: var(--text-primary);
-  }
-</style>

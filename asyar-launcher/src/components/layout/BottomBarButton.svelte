@@ -8,7 +8,6 @@
     disabled = false,
     ariaHaspopup,
     ariaExpanded,
-    class: className = '',
   }: {
     label: string;
     keyHint?: string | string[];
@@ -16,7 +15,6 @@
     disabled?: boolean;
     ariaHaspopup?: 'true' | 'false' | 'menu' | 'listbox' | 'tree' | 'grid' | 'dialog';
     ariaExpanded?: boolean;
-    class?: string;
   } = $props();
 </script>
 
@@ -26,7 +24,7 @@
   {disabled}
   aria-haspopup={ariaHaspopup}
   aria-expanded={ariaExpanded}
-  class="bottom-bar-button {className}"
+  class="bottom-bar-button"
 >
   <span class="label">{label}</span>
   {#if keyHint !== undefined}
@@ -43,16 +41,13 @@
     background: transparent;
     border: none;
     border-radius: var(--radius-sm);
-    color: var(--text-secondary);
+    color: var(--text-primary);
     font-family: var(--font-ui);
     cursor: default;
-    transition:
-      color var(--transition-fast),
-      background-color var(--transition-fast);
+    transition: background-color var(--transition-fast);
   }
 
   .bottom-bar-button:hover:not(:disabled) {
-    color: var(--text-primary);
     background-color: var(--bg-hover);
   }
 

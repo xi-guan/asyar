@@ -72,8 +72,8 @@ and nothing else. No gradient, no border, no accent seam.
 | Token              | Dark default                | Use for                                                                                                                                                  |
 | :----------------- | :-------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `--text-primary`   | `rgba(237, 240, 252, 0.96)` | Headings, labels, primary content                                                                                                                        |
-| `--text-secondary` | `rgba(196, 203, 227, 0.68)` | Subtitles, metadata, descriptions                                                                                                                        |
-| `--text-tertiary`  | `rgba(170, 179, 209, 0.58)` | Placeholders, hints, disabled text                                                                                                                       |
+| `--text-secondary` | `rgb(174, 175, 186)`        | Subtitles, metadata, descriptions                                                                                                                        |
+| `--text-tertiary`  | `rgb(150, 151, 163)`        | Placeholders, hints, disabled text                                                                                                                       |
 | `--text-on-accent` | `#ffffff`                   | Text/icons **on** an `--accent-*-fill` surface. Constant across themes, and every fill is verified to carry it at 4.5:1, so never hardcode `#fff` for it |
 
 ```css
@@ -337,15 +337,15 @@ title, 36px display type, and nothing else belongs there.
 
 ### Font Families
 
-| Token         | Fonts                   | Use for                  |
-| :------------ | :---------------------- | :----------------------- |
-| `--font-ui`   | `Satoshi, system-ui, …` | All UI text              |
-| `--font-mono` | `JetBrains Mono, …`     | Code, monospaced content |
+| Token         | Fonts               | Use for                  |
+| :------------ | :------------------ | :----------------------- |
+| `--font-ui`   | `system-ui, …`      | All UI text              |
+| `--font-mono` | `JetBrains Mono, …` | Code, monospaced content |
 
-The host injects the actual Satoshi and JetBrains Mono font files into every extension iframe as base64 data URIs on load. `var(--font-ui)` and `var(--font-mono)` render the real typefaces — not system fallbacks — with no extra setup.
+The host injects the actual Satoshi and JetBrains Mono font files into every extension iframe as base64 data URIs on load. `var(--font-ui)` is the system face; name `Satoshi` yourself if your extension wants it.
 
-Satoshi renders on **every** platform, macOS included. Asyar deliberately does
-not fall back to the system face anywhere.
+The system UI face renders in every window. No window or component sets its own
+`font-family`.
 
 ```css
 body {
@@ -359,8 +359,7 @@ code {
 ### Tracking
 
 Pair with the font sizes above. Never set `letter-spacing` from a raw `em`
-value — Satoshi is drawn a little wide for dense UI, so display sizes are
-pulled tight and small text is left alone.
+value — display sizes are pulled tight and small text is left alone.
 
 | Token                | Value      | Use for                                  |
 | :------------------- | :--------- | :--------------------------------------- |

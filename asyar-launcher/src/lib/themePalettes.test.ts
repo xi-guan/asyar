@@ -162,6 +162,28 @@ describe('the selected surface stays visible as dark vibrancy adapts', () => {
   });
 });
 
+describe.each(PALETTES)('$mode launcher text', ({ mode, forced }) => {
+  const launcher = tokens(block(forced));
+  const settings = tokens(
+    block(new RegExp(`^:root\\[data-theme='${mode}'\\]\\S* \\.settings-page\\s*(?=\\{)`, 'm')),
+  );
+  const channels = (value: string) => value.match(/[\d.]+/g)!.map(Number);
+
+  it.each(['--text-primary', '--text-secondary', '--text-tertiary'])(
+    '%s reaches 4.5:1 on a popup',
+    (token) => {
+      const [sr, sg, sb] = channels(launcher['--bg-popup']);
+      const [r, g, b, alpha = 1] = channels(launcher[token]);
+      const surface: Rgb = [sr, sg, sb];
+      expect(contrast(composite([r, g, b, alpha], surface), surface)).toBeGreaterThanOrEqual(4.5);
+    },
+  );
+
+  it.each(['--text-secondary', '--text-tertiary'])('%s matches the settings window', (token) => {
+    expect(launcher[token]).toBe(settings[token]);
+  });
+});
+
 const ON_ACCENT = /--text-on-accent:\s*(#[0-9a-f]{6})/i.exec(STYLE)?.[1] ?? '';
 
 describe('the fill ramp carries --text-on-accent', () => {

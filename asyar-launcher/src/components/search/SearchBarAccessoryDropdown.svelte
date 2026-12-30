@@ -468,6 +468,7 @@
     outline: none;
     padding: var(--space-1) var(--space-2);
     font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
     font-family: var(--font-ui);
   }
 
@@ -523,13 +524,11 @@
     transition: background var(--transition-fast);
     font-family: var(--font-ui);
     font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
   }
   .accessory-option.highlighted,
   .accessory-option:hover {
     background: var(--bg-hover);
-  }
-  .accessory-option.selected {
-    color: var(--accent-primary);
   }
   .accessory-option-label {
     flex: 1;

@@ -84,15 +84,14 @@ Two faces. There is no third.
 
 | Where                                                                               | Token              | Renders as     |
 | ----------------------------------------------------------------------------------- | ------------------ | -------------- |
-| All UI text — labels, titles, body, buttons, menus, settings                        | `var(--font-ui)`   | Satoshi        |
+| All UI text — labels, titles, body, buttons, menus, settings                        | `var(--font-ui)`   | System UI face |
 | Code, JSON, file paths, IDs, hashes, shortcuts, timestamps, anything column-aligned | `var(--font-mono)` | JetBrains Mono |
 
 - `--font-ui` is applied globally to `*`. You only name it explicitly inside a
   component that also sets `font-family` for another reason.
-- **Satoshi renders on every platform, macOS included** (the settings window is the one exception, see section 9). There is deliberately
-  no per-platform override. Asyar used to fall back to San Francisco on macOS;
-  that gave the app no typographic identity on its primary platform. Do not
-  reintroduce it.
+- **The system UI face renders in every window.** Never name a font by hand or
+  override `--font-ui` for one window; `check:design` rejects it. Satoshi has no
+  CJK glyphs, so mixed text came out in two unrelated faces.
 - Reach for mono when characters need to line up or be read individually. A
   duration, a count, or a version number in prose stays in `--font-ui`; the
   same value in a table column goes mono. `.text-mono` already carries
@@ -729,8 +728,6 @@ follows native macOS System Settings / Raycast Settings.
 - **Content pane.** One rounded `--bg-primary` pane floats over the backdrop.
   `SettingsCard` only groups rows: no fill, no border, no dividers. Use a
   `Select` for a choice between named options.
-- **Typeface.** The settings window sets `--font-ui` to the system font. Every
-  other surface keeps Satoshi.
 - **Persistent top bar (`SettingsDrillHeader`).** Shown at the top of the right
   pane on every tab: back/forward history buttons, the current page title or a
   clickable breadcrumb trail, and an optional trailing action slot (`Toggle`, an
@@ -821,7 +818,7 @@ Other rules:
 Extensions run in two sandboxed iframes — a hidden worker and an on-demand
 view. Design rules apply to the **view**.
 
-- Every CSS token above is injected automatically, along with the real Satoshi
+- Every CSS token above is injected automatically, along with the Satoshi
   and JetBrains Mono files. `var(--bg-primary)`, `var(--font-ui)` etc. just
   work. **The same "never hardcode a colour" rule applies**, and so does the
   voice/fill split.
@@ -902,6 +899,8 @@ Run `pnpm check:design`. It fails on:
 | `raw-px`               | Pixels on font-size, padding, margin, gap, or border-radius                  |
 | `arbitrary-px`         | `min-h-[56px]` and friends                                                   |
 | `bare-z-index`         | `z-index: 50`, `z-40`, `z-[100]`                                             |
+| `raw-font-family`      | A `font-family` that is not `var(--font-ui)` or `var(--font-mono)`           |
+| `faux-bold-mono`       | `--font-mono` with a weight above 500, which is not shipped                  |
 | `web-cursor`           | `cursor: pointer` / `not-allowed` or `cursor-pointer` / `cursor-not-allowed` |
 | `missing-scrollbar`    | A scrolling container with no `.custom-scrollbar`                            |
 | `unexported-component` | A component missing from the barrel                                          |

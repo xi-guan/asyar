@@ -739,7 +739,6 @@
     border: none;
     padding: 0;
     font-size: var(--font-size-sm);
-    font-family: var(--font-mono);
     color: var(--text-tertiary);
     cursor: default;
   }
