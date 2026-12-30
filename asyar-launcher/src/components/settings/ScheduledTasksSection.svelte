@@ -47,6 +47,7 @@
       {#each tasks as task}
         <SettingsRow
           label={task.extensionName}
+          keepDescription
           description="{task.commandName} · {formatInterval(task.intervalSeconds)}"
         >
           {#if task.active}

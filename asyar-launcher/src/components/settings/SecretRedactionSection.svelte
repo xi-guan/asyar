@@ -138,7 +138,7 @@
   }
 
   .detectors {
-    padding: var(--space-4) var(--space-6) var(--space-5);
+    padding: var(--space-4) var(--space-4) var(--space-5);
     border-top: 1px solid var(--border-color);
   }
 

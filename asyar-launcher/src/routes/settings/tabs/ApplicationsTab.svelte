@@ -493,7 +493,7 @@
     display: flex;
     align-items: center;
     gap: var(--space-3);
-    padding: var(--space-4) var(--space-6);
+    padding: var(--space-4) var(--space-4);
   }
 
   /* Applies to every .path-row unconditionally (not :not(:last-child)) —
@@ -503,7 +503,7 @@
   .path-row::after {
     content: '';
     position: absolute;
-    left: var(--space-6);
+    left: var(--space-4);
     right: 0;
     bottom: 0;
     height: 1px;
@@ -539,7 +539,7 @@
   }
 
   .add-directory-row {
-    padding: var(--space-3) var(--space-6);
+    padding: var(--space-3) var(--space-4);
   }
 
   .path-entry-form {
@@ -578,6 +578,7 @@
   }
 
   .applications-header-row {
+    padding-inline-end: var(--space-4);
     display: flex;
     align-items: center;
     gap: var(--space-4);
@@ -586,7 +587,7 @@
 
   .applications-header-label {
     margin: 0;
-    padding: 0;
+    padding: 0 var(--space-4);
   }
 
   /* Soft recessed capsule, shared with the settings sidebar search. */
@@ -666,7 +667,7 @@
     grid-template-columns: 1fr 150px 130px 56px;
     align-items: center;
     gap: var(--space-6);
-    padding: var(--space-3) var(--space-6);
+    padding: var(--space-3) var(--space-4);
   }
 
   .app-table-head {
@@ -689,7 +690,7 @@
   .app-row:not(:last-child)::after {
     content: '';
     position: absolute;
-    left: var(--space-6);
+    left: var(--space-4);
     right: 0;
     bottom: 0;
     height: 1px;

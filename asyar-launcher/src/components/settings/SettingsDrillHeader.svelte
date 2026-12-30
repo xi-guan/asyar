@@ -59,7 +59,6 @@
     >
       <Icon name="chevron-left" size={14} />
     </button>
-    <span class="divider"></span>
     <button
       class="nav-btn"
       aria-label={t('settings.nav.forward')}
@@ -89,7 +88,6 @@
     align-items: center;
     gap: var(--space-3);
     padding: var(--space-4) var(--space-6);
-    border-bottom: 1px solid var(--separator);
     background: var(--bg-primary);
     flex-shrink: 0;
     /* Pinned over the padded, scrolling content area it lives in. */
@@ -115,18 +113,8 @@
     display: inline-flex;
     align-items: center;
     height: calc(var(--size-lg) + var(--space-1));
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-sm);
     overflow: hidden;
-    background: color-mix(in srgb, var(--text-primary) 4%, var(--bg-tertiary));
-    box-shadow: var(--shadow-xs);
-  }
-
-  .divider {
-    width: 1px;
-    height: var(--size-xs);
-    background: var(--border-color);
-    flex-shrink: 0;
   }
 
   .nav-btn {

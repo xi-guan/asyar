@@ -4,7 +4,6 @@
   import { shortcutService } from '../../../built-in-features/shortcuts/shortcutService';
   import {
     Button,
-    SegmentedControl,
     Select,
     SettingsCard,
     SettingsRangeSlider,
@@ -100,6 +99,13 @@
 
   const placement = launcherPlacementService;
 
+  const verticalOptions = $derived([
+    ...(placement.vertical ? [] : [{ value: '', label: t('settings.general.custom_position') }]),
+    { value: 'top', label: t('settings.general.vertical_top') },
+    { value: 'center', label: t('settings.general.vertical_center') },
+    { value: 'custom', label: t('settings.general.vertical_custom') },
+  ]);
+
   /** Each placement edit is one store write. Persist-then-adopt lives in the
    *  service, so a failure leaves the previous choice selected rather than a
    *  setting that isn't on disk. */
@@ -142,6 +148,7 @@
   }
 </script>
 
+<div class="section-header">{t('settings.general.section_startup')}</div>
 <SettingsCard>
   <div id="general-startup">
     <SettingsRow
@@ -158,6 +165,7 @@
       description={t('settings.general.hotkey_description')}
     >
       <ShortcutRecorder
+        compact
         bind:modifier={handler.selectedModifier}
         bind:key={handler.selectedKey}
         placeholder={t('settings.general.hotkey_placeholder')}
@@ -183,6 +191,7 @@
     {/if}
     <SettingsRow
       label={t('settings.general.show_tray_icon')}
+      keepDescription={!handler.settings.general.showTrayIcon}
       description={handler.settings.general.showTrayIcon
         ? t('settings.general.show_tray_icon_description')
         : t('settings.general.show_tray_icon_tip')}
@@ -211,7 +220,7 @@
       label={t('settings.general.display')}
       description={t('settings.general.display_description')}
     >
-      <SegmentedControl
+      <Select
         options={[
           { value: 'cursor', label: t('settings.general.display_cursor') },
           { value: 'primary', label: t('settings.general.display_primary') },
@@ -225,12 +234,8 @@
       label={t('settings.general.vertical_position')}
       description={t('settings.general.vertical_position_description')}
     >
-      <SegmentedControl
-        options={[
-          { value: 'top', label: t('settings.general.vertical_top') },
-          { value: 'center', label: t('settings.general.vertical_center') },
-          { value: 'custom', label: t('settings.general.vertical_custom') },
-        ]}
+      <Select
+        options={verticalOptions}
         value={placement.vertical ?? ''}
         onchange={(v) =>
           updatePlacement(

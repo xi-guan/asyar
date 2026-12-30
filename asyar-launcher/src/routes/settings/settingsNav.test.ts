@@ -52,7 +52,7 @@ describe('resolveNavigation', () => {
     });
   });
 
-  it.each(['general', 'appearance', 'privacy', 'backup', 'account', 'advanced', 'about'])(
+  it.each(['general', 'appearance', 'privacy', 'backup', 'advanced', 'about'])(
     'passes %s through',
     (tab) => {
       expect(resolveNavigation({ tab }, false)).toEqual({ tab, extensionId: null });
@@ -64,15 +64,18 @@ describe('resolveNavigation', () => {
     expect(resolveNavigation({ tab: 'developer' }, false).tab).toBe('advanced');
   });
 
+  it('has no account tab in this local-only build', () => {
+    expect(resolveNavigation({ tab: 'account' }, false).tab).toBe('general');
+  });
+
   it('falls back to general for unknown tabs', () => {
     expect(resolveNavigation({ tab: 'bogus' }, false).tab).toBe('general');
   });
 });
 
 describe('SIDEBAR_GROUPS', () => {
-  it('lists the nine tabs in spec order', () => {
+  it('lists the tabs in spec order', () => {
     expect(SIDEBAR_GROUPS.flatMap((g) => g.tabs)).toEqual([
-      'account',
       'general',
       'appearance',
       'applications',

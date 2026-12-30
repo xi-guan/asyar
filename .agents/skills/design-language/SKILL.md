@@ -89,7 +89,7 @@ Two faces. There is no third.
 
 - `--font-ui` is applied globally to `*`. You only name it explicitly inside a
   component that also sets `font-family` for another reason.
-- **Satoshi renders on every platform, macOS included.** There is deliberately
+- **Satoshi renders on every platform, macOS included** (the settings window is the one exception, see section 9). There is deliberately
   no per-platform override. Asyar used to fall back to San Francisco on macOS;
   that gave the app no typographic identity on its primary platform. Do not
   reintroduce it.
@@ -721,39 +721,42 @@ surfaces is immediately obvious.
 Settings is a persistent desktop window, not a floating launcher panel. It
 follows native macOS System Settings / Raycast Settings.
 
-- **Window & sidebar (`SettingsSidebar`).** Full-height, `220px`. The window
-  uses the macOS overlay titlebar (`titleBarStyle: "Overlay"`,
-  `hiddenTitle: true`) with a traffic-light top inset. Top to bottom: a soft
-  recessed search pill (`⌘F` deep search — no `⌘F` keycap chip inside the
-  input), the Account profile card, then nav groups separated by a `1px`
-  `--separator` hairline. **No uppercase `APP` / `SYSTEM` group headers** — only
-  search `Results` uses a group label. Icon badges are `20px` (`--size-md`):
-  transparent when inactive; solid `--accent-primary-fill` with a
-  `--text-on-accent` glyph when active. Labels are `font-weight: 500` in both
-  states (no bold jump), `transition: none`, and **inactive items have no hover
-  background**.
+- **Window & sidebar (`SettingsSidebar`).** Full-height, `220px`, transparent
+  over the window's `--settings-backdrop` gradient. The window uses the macOS
+  overlay titlebar (`titleBarStyle: "Overlay"`, `hiddenTitle: true`) with a
+  traffic-light top inset. Top to bottom: a soft search field (`⌘F` deep search,
+  no `⌘F` keycap chip inside the input), Account (name and email once signed
+  in), then nav groups separated by space. **No uppercase `APP` / `SYSTEM` group
+  headers**: only search `Results` uses a group label. Icons are bare `16px`
+  glyphs with no badge behind them. The active item is a `--bg-tertiary` pill;
+  `transition: none`, and **inactive items have no hover background**.
+- **Content pane.** One rounded `--bg-primary` pane floats over the backdrop.
+  `SettingsCard` only groups rows: no fill, no border, no dividers. Use a
+  `Select` for a choice between named options.
+- **Typeface.** The settings window sets `--font-ui` to the system font. Every
+  other surface keeps Satoshi.
 - **Persistent top bar (`SettingsDrillHeader`).** Shown at the top of the right
-  pane on every tab: `< | >` pill-shaped (`--radius-full`) back/forward history
-  buttons, the current page title or a clickable breadcrumb trail, and an
-  optional trailing action slot (`Toggle`, an `Always on` badge, `Uninstall`).
-- **Row hover discipline.** In Settings cards and tables, **only rows that drill
-  down or navigate on click** get a `:hover` background and a trailing chevron.
-  Rows whose only interactive elements are inline controls (`SettingsRow`,
-  `ApplicationsTab` rows, non-drillable `ExtensionCommandRows`) must **not**
-  highlight on hover.
+  pane on every tab: back/forward history buttons, the current page title or a
+  clickable breadcrumb trail, and an optional trailing action slot (`Toggle`, an
+  `Always on` badge, `Uninstall`).
+- **Rows (`SettingsRow`).** One line each. The description sits to the right of the
+  label and appears on hover or keyboard focus, together with a faint row tint.
+  It always holds its space: nothing may move, including the row's own label.
+  Pass `keepDescription` when the text is a status, a warning, a requirement or
+  a value. Other tables highlight on `:hover` only when the row drills down.
 
 ### The five surfaces
 
 The tokens and components are identical across all three. What differs is
 density and how much chrome is acceptable.
 
-| Surface        | Density                                                                   | Notes                                                                                                                                                   |
-| -------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Launcher**   | Tightest. `--space-2`/`--space-3` inside rows                             | Keyboard-first: every action needs a key path and a `KeyboardHint`. Chrome stays invisible                                                              |
-| **Settings**   | Roomier. `--space-3-5`/`--space-5` inside rows, `--space-5` between cards | `SettingsSidebar` (220px) + single-column canvas (max 820px) with persistent `SettingsDrillHeader`, `.section-header` + `SettingsCard` + `SettingsRow`. |
-| **Onboarding** | Roomiest. `--space-7`+ between blocks                                     | One idea per stage. `OnboardingStage` owns the frame; a step supplies content, never its own layout                                                     |
-| **HUD**        | A single line, no chrome                                                  | Read peripherally, mid-task. It is a standalone webview with no theme injection — the one `design-ok-file` in the repo                                  |
-| **Sticky**     | Launcher density, but persistent                                          | Read repeatedly over minutes, so it takes hover states the launcher does not need                                                                       |
+| Surface        | Density                                              | Notes                                                                                                                                                   |
+| -------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Launcher**   | Tightest. `--space-2`/`--space-3` inside rows        | Keyboard-first: every action needs a key path and a `KeyboardHint`. Chrome stays invisible                                                              |
+| **Settings**   | Compact single-line rows, `--space-5` between groups | `SettingsSidebar` (220px) + single-column canvas (max 820px) with persistent `SettingsDrillHeader`, `.section-header` + `SettingsCard` + `SettingsRow`. |
+| **Onboarding** | Roomiest. `--space-7`+ between blocks                | One idea per stage. `OnboardingStage` owns the frame; a step supplies content, never its own layout                                                     |
+| **HUD**        | A single line, no chrome                             | Read peripherally, mid-task. It is a standalone webview with no theme injection — the one `design-ok-file` in the repo                                  |
+| **Sticky**     | Launcher density, but persistent                     | Read repeatedly over minutes, so it takes hover states the launcher does not need                                                                       |
 
 ---
 

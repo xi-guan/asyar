@@ -158,6 +158,7 @@
 
       <SettingsRow
         label={t('settings.developer.sideload')}
+        keepDescription
         description={t('settings.developer.sideload_description')}
       >
         {#snippet children()}
@@ -198,7 +199,7 @@
         </div>
       {:else}
         {#each devExtEntries as [extId, extPath]}
-          <SettingsRow label={extId} description={extPath}>
+          <SettingsRow label={extId} description={extPath} keepDescription>
             {#snippet children()}
               <div class="dev-ext-actions">
                 <Button disabled={reloadingExt === extId} onclick={() => hotReload(extId)}>

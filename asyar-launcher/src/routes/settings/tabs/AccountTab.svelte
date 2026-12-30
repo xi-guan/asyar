@@ -166,6 +166,7 @@
     <SettingsCard>
       <SettingsRow
         label={t('settings.account.section_subscription')}
+        keepDescription
         description={t('settings.account.subscription_pending')}
       >
         <span class="secondary-text">{t('settings.account.pending_login')}</span>
@@ -178,6 +179,7 @@
     <SettingsCard>
       <SettingsRow
         label={t('settings.account.section_sync')}
+        keepDescription
         description={t('settings.account.sync_pending')}
       >
         <span class="secondary-text">{t('settings.account.pending_login')}</span>
@@ -218,6 +220,7 @@
     <SettingsCard>
       <SettingsRow
         label={t('settings.account.section_subscription')}
+        keepDescription
         description={t('settings.account.subscription_not_signed_in_desc')}
       >
         <span class="secondary-text">{t('settings.account.not_signed_in')}</span>
@@ -230,6 +233,7 @@
     <SettingsCard>
       <SettingsRow
         label={t('settings.account.section_sync')}
+        keepDescription
         description={t('settings.account.sync_not_signed_in_desc')}
       >
         <div class="sync-enable-row">
@@ -500,6 +504,7 @@
 
           <SettingsRow
             label={t('settings.e2ee.reset_title')}
+            keepDescription
             description={t('settings.e2ee.reset_description')}
           >
             <Button class="btn-danger" onclick={() => (activeDialog = 'reset')}>
@@ -510,6 +515,7 @@
       {:else}
         <SettingsRow
           label={t('settings.account.section_sync')}
+          keepDescription
           description={t('settings.account.plan_no_sync')}
         >
           <span class="secondary-text">{t('settings.account.unavailable')}</span>

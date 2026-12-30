@@ -798,6 +798,7 @@
         </SettingsRow>
         <SettingsRow
           label={t('settings.ai.history_retention_cap')}
+          keepDescription
           description={t('settings.ai.history_retention_cap_description')}
         >
           <div class="retention-control">

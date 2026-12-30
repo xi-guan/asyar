@@ -106,19 +106,18 @@ describe('SettingsSidebar', () => {
     expect(screen.getByText('A')).toBeTruthy();
   });
 
-  it('falls back to the tab label and subtitle when signed out', () => {
+  it('shows Account as a plain item when signed out', () => {
     render(SettingsSidebar, { tabs: [...tabs], activeTab: 'general', accountUser: null });
     expect(screen.getByText('Account')).toBeTruthy();
-    expect(screen.getByText('Account & Cloud Sync')).toBeTruthy();
+    expect(screen.queryByText('Account & Cloud Sync')).toBeNull();
   });
 
-  it('shows a count and a badge on the trailing edge', () => {
+  it('shows a badge on the trailing edge', () => {
     const withExtras = [
-      { id: 'general', label: 'General', icon: 'settings', group: 'app', count: 7 },
+      { id: 'general', label: 'General', icon: 'settings', group: 'app' },
       { id: 'developer', label: 'Developer', icon: 'dev-tools', group: 'system', badge: 'BETA' },
     ];
     render(SettingsSidebar, { tabs: withExtras as never, activeTab: 'general' });
-    expect(screen.getByText('7')).toBeTruthy();
     expect(screen.getByText('BETA')).toBeTruthy();
   });
 

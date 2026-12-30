@@ -185,13 +185,13 @@
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    padding: var(--space-4) var(--space-6);
+    padding: var(--space-4) var(--space-4);
   }
 
   .path-row:not(:last-child)::after {
     content: '';
     position: absolute;
-    left: var(--space-6);
+    left: var(--space-4);
     right: 0;
     bottom: 0;
     height: 1px;

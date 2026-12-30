@@ -217,6 +217,7 @@
     </SettingsRow>
     <SettingsRow
       label={t('settings.appearance.window_opacity')}
+      keepDescription={!!activeThemeId}
       description={activeThemeId
         ? t('settings.appearance.window_opacity_theme_hint')
         : t('settings.appearance.window_opacity_description')}

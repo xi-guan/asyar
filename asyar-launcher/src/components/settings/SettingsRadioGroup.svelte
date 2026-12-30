@@ -6,7 +6,6 @@
     options,
     value = $bindable(),
     onchange,
-    noBorder = false,
   }: {
     label?: string;
     description?: string;
@@ -14,7 +13,6 @@
     options: { value: string; label: string; description?: string }[];
     value: string;
     onchange?: (value: string) => void;
-    noBorder?: boolean;
   } = $props();
 
   function handleChange(newValue: string) {
@@ -25,7 +23,7 @@
   }
 </script>
 
-<div class="settings-radio-group" class:no-border={noBorder}>
+<div class="settings-radio-group">
   {#if label}
     <div class="label">{label}</div>
   {/if}
@@ -56,22 +54,17 @@
 
 <style>
   .settings-radio-group {
-    padding: var(--space-5) var(--space-6);
-    border-bottom: 1px solid var(--border-color);
-  }
-
-  .settings-radio-group.no-border {
-    border-bottom: none;
+    padding: var(--space-5) var(--space-4);
   }
 
   .label {
     font-weight: 500;
     color: var(--text-primary);
-    font-size: var(--font-size-base);
+    font-size: var(--font-size-md);
   }
 
   .description {
-    font-size: var(--font-size-sm);
+    font-size: var(--font-size-xs);
     color: var(--text-secondary);
     margin-top: var(--space-1);
   }
@@ -96,12 +89,12 @@
   }
 
   .option-label {
-    font-weight: 500;
+    font-size: var(--font-size-md);
     color: var(--text-primary);
   }
 
   .option-description {
-    font-size: var(--font-size-sm);
+    font-size: var(--font-size-xs);
     color: var(--text-secondary);
     margin-top: var(--space-0-5);
   }

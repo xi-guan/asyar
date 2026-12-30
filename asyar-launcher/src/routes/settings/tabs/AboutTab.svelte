@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { SettingsCard, SettingsRow, Button, SegmentedControl, Toggle } from '../../../components';
+  import { SettingsCard, SettingsRow, Button, Select, Toggle } from '../../../components';
   import type { SettingsHandler } from '../settingsHandlers.svelte';
   import { runUpdateCheck } from '../../../services/update/updateService';
   import {
@@ -132,7 +132,7 @@
         description={t('settings.about.release_channel_description')}
       >
         {#snippet children()}
-          <SegmentedControl
+          <Select
             options={[
               { value: 'stable', label: t('settings.about.channel_stable') },
               { value: 'beta', label: t('settings.about.channel_beta') },
@@ -157,6 +157,7 @@
       {#if isUpdateReady}
         <SettingsRow
           label={`Update ${readyVersion} ready`}
+          keepDescription
           description={t('settings.about.auto_install_next_launch')}
         >
           {#snippet children()}

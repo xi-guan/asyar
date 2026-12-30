@@ -22,6 +22,7 @@
   <div id="snippets-text-expansion">
     <SettingsRow
       label={t('settings.advanced.text_expansion')}
+      keepDescription
       description={t('settings.advanced.text_expansion_description')}
     >
       <Toggle checked={snippetsEnabled} onchange={toggleSnippets} />

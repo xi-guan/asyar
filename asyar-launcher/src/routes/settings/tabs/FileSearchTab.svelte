@@ -435,7 +435,7 @@
     align-items: center;
     gap: var(--space-3);
     margin-top: var(--space-3);
-    padding: var(--space-4) var(--space-6);
+    padding: var(--space-4) var(--space-4);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-lg);
     background: var(--bg-secondary-full-opacity);
@@ -501,13 +501,13 @@
     display: flex;
     align-items: center;
     gap: var(--space-3);
-    padding: var(--space-4) var(--space-6);
+    padding: var(--space-4) var(--space-4);
   }
 
   .path-row:not(:last-child)::after {
     content: '';
     position: absolute;
-    left: var(--space-6);
+    left: var(--space-4);
     right: 0;
     bottom: 0;
     height: 1px;

@@ -153,6 +153,9 @@
      document, not an Asyar surface. */
   --surface-canvas: #ffffff;
 
+  /* Window behind the settings pane. The stock themes replace it with a gradient. */
+  --settings-backdrop: var(--bg-secondary);
+
   /* Text and icons sitting ON any filled, saturated surface — an accent
      button, a danger confirm, a selected pill, a checkbox tick, an avatar
      tile. Every --accent-*-fill in this file is verified to carry this
@@ -558,17 +561,21 @@ html[data-footer-style='glass'] {
      vibrancy over the desktop; the settings window sits on the platform's
      own backdrop and needs solid elevation to read. */
   :root:not([data-theme]):not([data-custom-theme]) .settings-page {
-    --bg-primary: rgb(30, 30, 32);
-    --bg-secondary: rgb(37, 37, 40);
-    --bg-tertiary: rgb(47, 47, 50);
-    --bg-hover: rgb(54, 54, 58);
-    --bg-selected: rgb(61, 61, 66);
-    --bg-secondary-full-opacity: rgb(37, 37, 40);
+    --bg-primary: rgb(35, 36, 42);
+    --bg-secondary: rgb(43, 44, 51);
+    --bg-tertiary: rgb(52, 53, 61);
+    --bg-hover: rgb(59, 60, 68);
+    --bg-selected: rgb(66, 67, 76);
+    --bg-secondary-full-opacity: rgb(43, 44, 51);
 
     --border-color: rgba(255, 255, 255, 0.09);
     --separator: rgba(255, 255, 255, 0.07);
     --divider-soft: rgba(255, 255, 255, 0.04);
     --shadow-color: rgba(0, 0, 0, 0.45);
+    --text-primary: rgb(243, 243, 246);
+    --text-secondary: rgb(174, 175, 186);
+    --text-tertiary: rgb(150, 151, 163);
+    --settings-backdrop: linear-gradient(150deg, #26232f, #1b2029 45%, #201e20);
   }
 }
 
@@ -625,17 +632,21 @@ html[data-footer-style='glass'] {
 }
 
 :root[data-theme='dark']:not([data-custom-theme]) .settings-page {
-  --bg-primary: rgb(30, 30, 32);
-  --bg-secondary: rgb(37, 37, 40);
-  --bg-tertiary: rgb(47, 47, 50);
-  --bg-hover: rgb(54, 54, 58);
-  --bg-selected: rgb(61, 61, 66);
-  --bg-secondary-full-opacity: rgb(37, 37, 40);
+  --bg-primary: rgb(35, 36, 42);
+  --bg-secondary: rgb(43, 44, 51);
+  --bg-tertiary: rgb(52, 53, 61);
+  --bg-hover: rgb(59, 60, 68);
+  --bg-selected: rgb(66, 67, 76);
+  --bg-secondary-full-opacity: rgb(43, 44, 51);
 
   --border-color: rgba(255, 255, 255, 0.09);
   --separator: rgba(255, 255, 255, 0.07);
   --divider-soft: rgba(255, 255, 255, 0.04);
   --shadow-color: rgba(0, 0, 0, 0.45);
+  --text-primary: rgb(243, 243, 246);
+  --text-secondary: rgb(174, 175, 186);
+  --text-tertiary: rgb(150, 151, 163);
+  --settings-backdrop: linear-gradient(150deg, #26232f, #1b2029 45%, #201e20);
 }
 
 /* ═══ LIGHT ══════════════════════════════════════════════════════════════ */
@@ -695,17 +706,21 @@ html[data-footer-style='glass'] {
   }
 
   :root:not([data-theme]):not([data-custom-theme]) .settings-page {
-    --bg-primary: rgb(245, 245, 247);
+    --bg-primary: rgb(250, 250, 252);
     --bg-secondary: rgb(236, 236, 240);
     --bg-tertiary: rgb(255, 255, 255);
     --bg-hover: rgb(230, 230, 235);
     --bg-selected: rgba(60, 60, 67, 0.09);
     --bg-secondary-full-opacity: rgb(236, 236, 240);
 
-    --border-color: rgba(60, 60, 67, 0.09);
-    --separator: rgba(60, 60, 67, 0.07);
+    --border-color: rgba(30, 32, 50, 0.13);
+    --separator: rgba(30, 32, 50, 0.08);
     --divider-soft: rgba(60, 60, 67, 0.06);
     --shadow-color: rgba(0, 0, 0, 0.1);
+    --text-primary: rgb(27, 28, 34);
+    --text-secondary: rgb(84, 86, 95);
+    --text-tertiary: rgb(104, 106, 115);
+    --settings-backdrop: linear-gradient(150deg, #e9e6f1, #e3eaf3 45%, #ece9e6);
   }
 }
 
@@ -762,17 +777,21 @@ html[data-footer-style='glass'] {
 }
 
 :root[data-theme='light']:not([data-custom-theme]) .settings-page {
-  --bg-primary: rgb(245, 245, 247);
+  --bg-primary: rgb(250, 250, 252);
   --bg-secondary: rgb(236, 236, 240);
   --bg-tertiary: rgb(255, 255, 255);
   --bg-hover: rgb(230, 230, 235);
   --bg-selected: rgba(60, 60, 67, 0.09);
   --bg-secondary-full-opacity: rgb(236, 236, 240);
 
-  --border-color: rgba(60, 60, 67, 0.09);
-  --separator: rgba(60, 60, 67, 0.07);
+  --border-color: rgba(30, 32, 50, 0.13);
+  --separator: rgba(30, 32, 50, 0.08);
   --divider-soft: rgba(60, 60, 67, 0.06);
   --shadow-color: rgba(0, 0, 0, 0.1);
+  --text-primary: rgb(27, 28, 34);
+  --text-secondary: rgb(84, 86, 95);
+  --text-tertiary: rgb(104, 106, 115);
+  --settings-backdrop: linear-gradient(150deg, #e9e6f1, #e3eaf3 45%, #ece9e6);
 }
 
 /* ── Surfaces that used to be hand-coloured per theme ─────
@@ -1496,13 +1515,18 @@ html[data-platform='linux'][data-theme='dark'] .macos-panel {
 
   /* Settings windows: sentence-case heading flush with the card below it. */
   .settings-page .section-header {
-    font-size: var(--font-size-md);
+    font-size: var(--font-size-xs);
     font-weight: 600;
     text-transform: none;
     letter-spacing: var(--tracking-normal);
-    color: var(--text-primary);
-    padding: 0 var(--space-0-5);
-    margin-bottom: var(--space-2);
+    color: var(--text-secondary);
+    padding: 0 var(--space-4);
+    margin-bottom: var(--space-1);
+  }
+
+  .settings-page {
+    --font-ui: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: var(--font-ui);
   }
 
   /* Section header for list views (clipboard, snippets, actions). */

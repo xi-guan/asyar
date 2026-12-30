@@ -280,13 +280,13 @@
   .export-note {
     font-size: var(--font-size-xs);
     color: var(--text-secondary);
-    padding: var(--space-3) var(--space-6);
+    padding: var(--space-3) var(--space-4);
     margin: 0;
     border-bottom: 1px solid var(--separator);
   }
 
   .warning-row {
-    padding: var(--space-3) var(--space-6);
+    padding: var(--space-3) var(--space-4);
     border-bottom: 1px solid var(--separator);
   }
 

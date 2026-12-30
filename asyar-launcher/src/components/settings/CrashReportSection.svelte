@@ -39,6 +39,5 @@
     {options}
     value={mode}
     onchange={choose}
-    noBorder
   />
 </SettingsCard>

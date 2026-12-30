@@ -13,16 +13,13 @@
   import BuiltInFeaturesTab from './tabs/BuiltInFeaturesTab.svelte';
   import AboutTab from './tabs/AboutTab.svelte';
   import BackupTab from './tabs/BackupTab.svelte';
-  import AccountTab from './tabs/AccountTab.svelte';
   import AdvancedTab from './tabs/AdvancedTab.svelte';
   import DeveloperTab from './tabs/DeveloperTab.svelte';
   import PrivacyTab from './tabs/PrivacyTab.svelte';
   import ApplicationsTab from './tabs/ApplicationsTab.svelte';
   import { preloadApplications } from '../../services/application/applicationsCache.svelte';
-  import { authService } from '../../services/auth/authService.svelte';
   import { registerProfileProviders } from '../../services/appInitializer';
   import { initProviders } from '../../services/ai/initProviders';
-  import { cloudSyncService } from '../../services/sync/cloudSyncService.svelte';
   import { shortcutStore } from '../../built-in-features/shortcuts/shortcutStore.svelte';
   import { snippetStore } from '../../services/snippets/snippetStore.svelte';
   import { portalStore } from '../../services/portals/portalStore.svelte';
@@ -60,7 +57,6 @@
   const settingsTabs = $derived(
     (
       [
-        { id: 'account', label: t('settings.tabs.account'), icon: 'user', group: 'top' },
         { id: 'general', label: t('settings.tabs.general'), icon: 'settings', group: 'app' },
         {
           id: 'appearance',
@@ -79,14 +75,12 @@
           label: t('settings.tabs.built_in_features'),
           icon: 'layers',
           group: 'app',
-          count: handler.extensions.filter((e) => e.isBuiltIn).length,
         },
         {
           id: 'extensions',
           label: t('settings.tabs.extensions'),
           icon: 'puzzle',
           group: 'app',
-          count: handler.extensions.filter((e) => !e.isBuiltIn).length,
         },
         { id: 'privacy', label: t('settings.tabs.privacy'), icon: 'lock', group: 'app' },
         { id: 'backup', label: t('settings.tabs.backup'), icon: 'cloud-upload', group: 'app' },
@@ -107,7 +101,6 @@
         label: string;
         icon: string;
         group: 'top' | 'app' | 'system';
-        count?: number;
         badge?: string;
       }[]
     ).map((tab) => ({ ...tab, keywords: SETTINGS_TAB_KEYWORDS[tab.id] })),
@@ -170,11 +163,9 @@
       handler.pendingExtensionSelection = target.extensionId;
     }
     preloadApplications(handler.settings.search?.additionalScanPaths ?? []);
-    await authService.init();
     await Promise.all([shortcutStore.init(), snippetStore.init(), portalStore.init()]);
     await initValidKeys();
     registerProfileProviders();
-    cloudSyncService.checkStatus().catch(() => {});
     void initAppUpdateStore();
     unlistenNavTab = await listen<{ tab: string; extensionId?: string | null }>(
       'asyar:navigate-settings-tab',
@@ -207,7 +198,6 @@
       tabs={settingsTabs}
       bind:activeTab={handler.activeTab}
       bind:query={sidebarQuery}
-      accountUser={authService.user}
       results={searchResults}
       onresult={openSearchResult}
       ontabselect={(id) => handler.selectTab(id)}
@@ -240,8 +230,6 @@
             <ExtensionsTab {handler} {tabNav} />
           {:else if handler.activeTab === 'backup'}
             <BackupTab {handler} />
-          {:else if handler.activeTab === 'account'}
-            <AccountTab {handler} />
           {:else if handler.activeTab === 'privacy'}
             <PrivacyTab />
           {:else if handler.activeTab === 'advanced'}
@@ -262,7 +250,7 @@
     display: flex;
     flex-direction: row;
     height: 100vh;
-    background: var(--bg-primary);
+    background: var(--settings-backdrop);
   }
 
   .settings-main {
@@ -270,6 +258,13 @@
     min-width: 0;
     display: flex;
     flex-direction: column;
+    margin: var(--space-3);
+    margin-inline-start: 0;
+    overflow: hidden;
+    border: 1px solid var(--separator);
+    border-radius: var(--radius-xl);
+    background: var(--bg-primary);
+    box-shadow: var(--shadow-xs);
   }
 
   .settings-content {

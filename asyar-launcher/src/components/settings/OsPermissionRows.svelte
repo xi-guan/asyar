@@ -32,6 +32,7 @@
 {#if available}
   <SettingsRow
     label={t('settings.privacy.accessibility_access')}
+    keepDescription
     description={t('settings.privacy.accessibility_access_desc')}
   >
     {#if granted}

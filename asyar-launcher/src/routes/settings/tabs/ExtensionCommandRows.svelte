@@ -299,7 +299,7 @@
   }
 
   .ext-title {
-    font-size: var(--font-size-sm);
+    font-size: var(--font-size-md);
     color: var(--text-primary);
     white-space: nowrap;
     overflow: hidden;
@@ -308,7 +308,7 @@
 
   .row-type {
     font-size: var(--font-size-xs);
-    color: var(--text-tertiary);
+    color: var(--text-secondary);
   }
 
   .row-trail {

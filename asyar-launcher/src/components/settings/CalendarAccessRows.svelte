@@ -80,6 +80,7 @@
     {@const state = states[row.kind]}
     <SettingsRow
       label={row.label}
+      keepDescription
       description={state === 'denied'
         ? t('settings.privacy.access_denied_hint')
         : noPrompt[row.kind] && state === 'notDetermined'

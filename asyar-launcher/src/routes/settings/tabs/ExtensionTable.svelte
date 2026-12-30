@@ -579,7 +579,7 @@
   }
 
   .section-subtitle {
-    font-size: var(--font-size-xs);
+    font-size: var(--font-size-sm);
     color: var(--text-secondary);
   }
 
@@ -637,6 +637,7 @@
     border: none;
     outline: none;
     font-size: var(--font-size-sm);
+    font-weight: 400;
     color: var(--text-primary);
     font-family: var(--font-ui);
     line-height: 1;
@@ -645,6 +646,7 @@
   }
 
   .search-box :global(.search-input)::placeholder {
+    font-weight: 400;
     color: var(--text-secondary);
   }
 
@@ -786,7 +788,7 @@
     border-bottom: 1px solid var(--separator);
     font-size: var(--font-size-xs);
     font-weight: 500;
-    color: var(--text-tertiary);
+    color: var(--text-secondary);
   }
 
   .col-on {
@@ -911,7 +913,7 @@
   }
 
   .ext-subtitle {
-    font-size: var(--font-size-xs);
+    font-size: var(--font-size-sm);
     color: var(--text-secondary);
     white-space: nowrap;
     overflow: hidden;
@@ -930,7 +932,7 @@
   }
 
   .ext-title {
-    font-size: var(--font-size-sm);
+    font-size: var(--font-size-md);
     font-weight: 600;
     color: var(--text-primary);
     white-space: nowrap;
@@ -940,17 +942,17 @@
 
   .row-type {
     font-size: var(--font-size-xs);
-    color: var(--text-tertiary);
+    color: var(--text-secondary);
   }
 
   .row-muted {
     font-size: var(--font-size-sm);
-    color: var(--text-tertiary);
+    color: var(--text-secondary);
   }
 
   .row-muted {
     font-size: var(--font-size-sm);
-    color: var(--text-tertiary);
+    color: var(--text-secondary);
   }
 
   .update-link {

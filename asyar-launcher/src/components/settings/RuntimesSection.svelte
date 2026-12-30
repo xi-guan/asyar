@@ -74,6 +74,7 @@
     {#each runtimes as runtime (runtime.name + runtime.version)}
       <SettingsRow
         label={runtime.name}
+        keepDescription
         description="v{runtime.version} · {formatBytes(runtime.sizeBytes)}"
       >
         <button

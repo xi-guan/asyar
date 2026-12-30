@@ -35,7 +35,6 @@ const BUILT_IN_FEATURE_IDS: readonly string[] = ['file-search', 'scripts', 'agen
 export type SidebarGroupId = 'top' | 'app' | 'system';
 
 export const SIDEBAR_GROUPS: { id: SidebarGroupId; tabs: SettingsTabId[] }[] = [
-  { id: 'top', tabs: ['account'] },
   {
     id: 'app',
     tabs: [
@@ -52,7 +51,6 @@ export const SIDEBAR_GROUPS: { id: SidebarGroupId; tabs: SettingsTabId[] }[] = [
 ];
 
 const DIRECT_TABS: readonly string[] = [
-  'account',
   'general',
   'appearance',
   'applications',

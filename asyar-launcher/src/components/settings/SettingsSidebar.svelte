@@ -12,8 +12,6 @@
     group: SidebarGroupId;
     /** Extra search terms matched besides the label. */
     keywords?: string[];
-    /** Trailing item count (e.g. number of features). */
-    count?: number;
     /** Trailing badge text (e.g. DEV). */
     badge?: string;
   }
@@ -131,7 +129,7 @@
     {#each groups as group (group.id)}
       <div class="group">
         {#each group.items as tab (tab.id)}
-          {#if tab.id === 'account'}
+          {#if tab.id === 'account' && accountUser}
             <button
               class="item profile"
               class:active={activeTab === tab.id}
@@ -142,17 +140,17 @@
               }}
             >
               <span class="avatar">
-                {#if accountUser?.name}
+                {#if accountUser.name}
                   {accountUser.name[0].toUpperCase()}
                 {:else}
                   <Icon name="user" size={16} />
                 {/if}
               </span>
               <span class="profile-text">
-                <span class="profile-title">{accountUser?.name || t('settings.tabs.account')}</span>
-                <span class="profile-subtitle"
-                  >{accountUser?.email || t('settings.nav.account_subtitle')}</span
-                >
+                <span class="profile-title">{accountUser.name || tab.label}</span>
+                {#if accountUser.email}
+                  <span class="profile-subtitle">{accountUser.email}</span>
+                {/if}
               </span>
             </button>
           {:else}
@@ -165,11 +163,8 @@
                 ontabselect?.(tab.id);
               }}
             >
-              <span class="icon-box"><Icon name={tab.icon} size={13} strokeWidth={1.9} /></span>
+              <Icon name={tab.icon} size={16} strokeWidth={1.7} class="nav-icon" />
               <span class="label">{tab.label}</span>
-              {#if tab.count !== undefined}
-                <span class="count">{tab.count}</span>
-              {/if}
               {#if tab.badge}
                 <span class="trailing-badge"><Badge text={tab.badge} variant="warning" mono /></span
                 >
@@ -218,8 +213,6 @@
     flex-direction: column;
     gap: var(--space-4);
     padding: var(--space-3);
-    background: var(--bg-secondary);
-    border-inline-end: 1px solid var(--separator);
     overflow: hidden;
   }
 
@@ -236,10 +229,9 @@
     height: calc(var(--size-lg) + var(--space-1));
     padding: 0 var(--space-3);
     box-sizing: border-box;
-    background: color-mix(in srgb, var(--text-primary) 5%, var(--bg-tertiary));
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-full);
-    box-shadow: var(--shadow-xs);
+    background: color-mix(in srgb, var(--text-primary) 6%, transparent);
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
     transition:
       border-color var(--transition-fast),
       background-color var(--transition-fast),
@@ -324,19 +316,20 @@
     align-items: center;
     gap: var(--space-4);
     width: 100%;
-    padding: var(--space-1) var(--space-4);
+    padding: var(--space-2) var(--space-4);
     border: 1px solid transparent;
     border-radius: var(--radius-md);
     background: transparent;
-    color: color-mix(in srgb, var(--text-primary) 88%, transparent);
+    color: var(--text-secondary);
     cursor: default;
     text-align: start;
     transition: none;
   }
 
   .item.active {
-    background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+    background: var(--bg-tertiary);
     color: var(--text-primary);
+    box-shadow: var(--shadow-xs);
   }
 
   /* The active rim is a box-shadow and would swallow the global focus ring. */
@@ -344,33 +337,13 @@
     box-shadow: var(--shadow-focus);
   }
 
-  .icon-box {
-    width: calc(var(--size-md) + var(--space-0-5));
-    height: calc(var(--size-md) + var(--space-0-5));
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  .item :global(.nav-icon) {
     flex-shrink: 0;
-    border-radius: var(--radius-sm);
-    background: color-mix(in srgb, var(--text-primary) 7%, transparent);
-    color: var(--text-secondary);
-  }
-
-  .item.active .icon-box {
-    background: color-mix(in srgb, var(--text-primary) 10%, transparent);
-    color: var(--text-primary);
   }
 
   .item.profile {
     padding: var(--space-2) var(--space-2);
     border-radius: var(--radius-md);
-  }
-
-  .count {
-    margin-inline-start: auto;
-    font-family: var(--font-mono);
-    font-size: var(--font-size-xs);
-    color: var(--text-tertiary);
   }
 
   .trailing-badge {
@@ -425,7 +398,7 @@
   }
 
   .item.active .label {
-    font-weight: 500;
+    font-weight: 600;
   }
 
   .item.result.highlighted {

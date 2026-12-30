@@ -2,7 +2,6 @@ import { resolveShortcodeMissAgent } from '../built-in-features/agents/shortcode
 import { logService } from './log/logService';
 import { initProviders } from './ai/initProviders';
 import { authService } from './auth/authService.svelte';
-import { cloudSyncService } from './sync/cloudSyncService.svelte';
 
 import { performanceService } from './performance/performanceService.svelte';
 import { runtimeService } from './runtime/runtimeService.svelte';
@@ -208,12 +207,6 @@ export const appInitializer = {
       }).catch((err: any) => {
         logService.warn(`Failed to register stores-restored listener: ${err}`);
       });
-
-      // Initialize cloud sync — background, now that stores have loaded their local items
-      cloudSyncService.init().catch((err: any) => {
-        logService.warn(`Cloud sync init failed: ${err}`);
-      });
-      logService.info('Cloud sync service initialized.');
 
       // Bridge Rust `asyar:system-event` push events to extension iframes.
       // Must be ready before extensions initialize so early subscriptions

@@ -66,6 +66,7 @@
   {#if isLinux}
     <SettingsRow
       label={t('settings.privacy.platform_note')}
+      keepDescription
       description={t('settings.privacy.linux_clipboard_note')}
     >
       {#snippet children()}

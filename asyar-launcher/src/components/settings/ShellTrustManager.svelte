@@ -179,7 +179,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-5);
-    padding: var(--space-5) var(--space-6);
+    padding: var(--space-5) var(--space-4);
   }
 
   .trust-note {

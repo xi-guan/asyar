@@ -15,6 +15,7 @@
     placeholder = t('components.shortcut_recorder.placeholder'),
     disabled = false,
     autoRecord = false,
+    compact = false,
     onsave,
     oncancel,
     ondone,
@@ -26,6 +27,7 @@
     placeholder?: string;
     disabled?: boolean;
     autoRecord?: boolean;
+    compact?: boolean;
     onsave?: (detail: { modifier: string; key: string }) => Promise<string | true>;
     oncancel?: () => void;
     ondone?: () => void;
@@ -166,7 +168,7 @@
   });
 </script>
 
-<div class="shortcut-recorder" class:disabled>
+<div class="shortcut-recorder" class:disabled class:compact>
   <button
     bind:this={buttonEl}
     type="button"
@@ -354,6 +356,31 @@
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+
+  .compact .recorder-button {
+    min-height: 0;
+    padding: var(--space-0-5) var(--space-1);
+    border-radius: var(--radius-sm);
+    background: var(--bg-tertiary);
+  }
+
+  .compact .key-chips {
+    gap: var(--space-1);
+  }
+
+  .compact .chip {
+    min-width: var(--size-md);
+    padding: 0 var(--space-1);
+    border-color: transparent;
+    font-size: var(--font-size-sm);
+    line-height: var(--size-md);
+    font-weight: 500;
+    text-align: center;
+  }
+
+  .compact .recorder-button:not(.recording) .chip-separator {
+    display: none;
   }
 
   .recorder-button:hover:not(:disabled) {
