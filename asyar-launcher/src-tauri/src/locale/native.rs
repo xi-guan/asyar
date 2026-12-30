@@ -25,7 +25,6 @@ pub enum NativeText {
     TraySettings,
     SettingsWindowTitle,
     StickyNoteTitle,
-    OnboardingTitle,
 }
 
 impl NativeLang {
@@ -92,14 +91,6 @@ pub fn native_text(locale: &ParsedLocale, key: NativeText) -> &'static str {
         (NativeText::StickyNoteTitle, NativeLang::Fr) => "Pense-bête",
         (NativeText::StickyNoteTitle, NativeLang::Ar) => "ملاحظة لاصقة",
         (NativeText::StickyNoteTitle, NativeLang::Tr) => "Yapışkan Not",
-
-        (NativeText::OnboardingTitle, NativeLang::En) => "Welcome to Asyar",
-        (NativeText::OnboardingTitle, NativeLang::PtBr) => "Boas-vindas ao Asyar",
-        (NativeText::OnboardingTitle, NativeLang::ZhHans) => "欢迎使用 Asyar",
-        (NativeText::OnboardingTitle, NativeLang::ZhHant) => "歡迎使用 Asyar",
-        (NativeText::OnboardingTitle, NativeLang::Fr) => "Bienvenue dans Asyar",
-        (NativeText::OnboardingTitle, NativeLang::Ar) => "مرحبًا بك في Asyar",
-        (NativeText::OnboardingTitle, NativeLang::Tr) => "Asyar'a Hoş Geldiniz",
     }
 }
 
@@ -162,7 +153,6 @@ mod tests {
             NativeText::TraySettings,
             NativeText::SettingsWindowTitle,
             NativeText::StickyNoteTitle,
-            NativeText::OnboardingTitle,
         ];
         for tag in [
             "en-US", "pt-BR", "zh-CN", "zh-Hant", "fr-FR", "ar-EG", "tr-TR",
@@ -184,9 +174,5 @@ mod tests {
         );
         assert_eq!(native_text(&en, NativeText::TraySettings), "Settings");
         assert_eq!(native_text(&en, NativeText::StickyNoteTitle), "Sticky Note");
-        assert_eq!(
-            native_text(&en, NativeText::OnboardingTitle),
-            "Welcome to Asyar"
-        );
     }
 }

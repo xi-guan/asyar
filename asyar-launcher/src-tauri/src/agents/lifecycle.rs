@@ -61,7 +61,7 @@ fn default_agent(provider_id: &str, model_id: &str) -> AgentRow {
 /// Returns `None` when no id is stored or the stored id no longer points at a
 /// live agent. It deliberately does NOT fall back to "the first agent in the
 /// DB" — that fallback made a provider the user never picked appear as the ★
-/// default (e.g. a leftover Anthropic agent from onboarding). A default is
+/// default (e.g. a leftover Anthropic agent from an earlier setup). A default is
 /// shown only when it was explicitly chosen.
 pub fn resolve_default_agent(
     conn: &Connection,

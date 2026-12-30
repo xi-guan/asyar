@@ -174,7 +174,7 @@ Reviewers should therefore check diffs for new literals in those places.
 
 ## 9. Native (Rust) Strings
 
-A few strings are rendered natively by Rust before or outside the webview, so the frontend catalogs cannot supply them: the tray menu (Settings, Check for Updates, Quit) and some window titles (Settings, Sticky Note, Onboarding).
+A few strings are rendered natively by Rust before or outside the webview, so the frontend catalogs cannot supply them: the tray menu (Settings, Check for Updates, Quit) and some window titles (Settings, Sticky Note).
 
 [`locale/native.rs`](../../asyar-launcher/src-tauri/src/locale/native.rs) holds a small, compile-time translation table for them:
 

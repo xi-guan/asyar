@@ -8,7 +8,6 @@ export type ThemePreference = 'system' | 'light' | 'dark';
 export type ResolvedTheme = 'light' | 'dark';
 
 let currentPreference: ThemePreference = 'system';
-let pinnedTheme: ResolvedTheme | null = null;
 let mediaQuery: MediaQueryList | null = null;
 let mediaListener: ((e: MediaQueryListEvent) => void) | null = null;
 
@@ -31,14 +30,14 @@ function write(resolved: ResolvedTheme): void {
 
 export function applyThemePreference(pref: ThemePreference): void {
   currentPreference = pref;
-  write(pinnedTheme ?? resolve(pref));
+  write(resolve(pref));
 
   if (typeof window === 'undefined' || !window.matchMedia) return;
   if (pref === 'system') {
     if (!mediaQuery) mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
     if (!mediaListener) {
       mediaListener = () => {
-        if (currentPreference === 'system') write(pinnedTheme ?? resolve('system'));
+        if (currentPreference === 'system') write(resolve('system'));
       };
       mediaQuery.addEventListener?.('change', mediaListener);
     }
@@ -46,10 +45,4 @@ export function applyThemePreference(pref: ThemePreference): void {
     mediaQuery.removeEventListener?.('change', mediaListener);
     mediaListener = null;
   }
-}
-
-export function pinTheme(theme: ResolvedTheme): void {
-  pinnedTheme = theme;
-  if (typeof document === 'undefined') return;
-  document.documentElement.dataset.theme = theme;
 }

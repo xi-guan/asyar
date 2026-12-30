@@ -249,7 +249,7 @@ describe('bridgeEvents transport', () => {
     });
   });
 
-  describe('non-poller window (settings, sticky, onboarding)', () => {
+  describe('non-poller window (settings, sticky)', () => {
     it('receives a bridged event delivered natively via emit_to, without a bridge loop', async () => {
       // These windows never call startBridgeLoop(); the Rust bridge reaches
       // them with a targeted emit_to, which surfaces through Tauri's listen.

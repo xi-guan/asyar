@@ -12,36 +12,24 @@ Download the latest release for your operating system from [asyar.org](https://a
 - **macOS:** Open the `.dmg`, drag Asyar to your Applications folder, then open it. Because Asyar is not yet on the Mac App Store, macOS may show a security prompt the first time — open **System Settings → Privacy & Security** and click **Open Anyway**.
 - **Windows / Linux:** Run the downloaded installer and follow the on-screen steps.
 
-Once Asyar starts, a small icon appears in the menu bar (macOS) or system tray (Windows/Linux) to confirm it is running. The onboarding flow opens automatically.
+Once Asyar starts, a small icon appears in the menu bar (macOS) or system tray (Windows/Linux) to confirm it is running.
 
-## First-run setup (hotkey, accessibility, theme)
+## First-run setup (hotkey, accessibility)
 
-![The first-run onboarding, choosing a global hotkey](../images/getting-started-onboarding.png)
-_Figure: the onboarding step where you pick your global hotkey._
+Asyar starts in the background. Press the default hotkey `⌥Space` (`Alt+Space` on Windows and Linux) to open the launcher. Everything else is in Settings:
 
-Asyar walks you through a short onboarding flow the first time you launch it. Here is what each step does:
+- **Global hotkey** — Change it in **Settings → General**.
+- **Accessibility access (macOS only)** — Asyar uses the Accessibility API to paste text snippets and capture your selected text. Text expansion won't work until you grant it. The access rows are in **Settings → Privacy & Permissions**.
+- **Theme and window mode** — Pick both in **Settings → Appearance**. More themes are in the extension store.
+- **AI** — Connect a provider in **Settings → AI**.
 
-1. **Welcome** — A quick introduction, plus theme and window-mode pickers. If you're switching from Raycast, click **Import from Raycast…** here to bring over your snippets, quicklinks, and app hotkeys — see [Import from Raycast](./features/raycast-import.md). Click **Start the tour** to continue.
-
-2. **Pick your global hotkey** — Press the key combination you want to use to summon Asyar from anywhere on your computer. Click inside the recorder, press your desired keys (for example, a modifier + letter, or a standalone function key like `F1`–`F24`), then click **Continue**. You can change this at any time in Settings.
-
-3. **Grant accessibility access (macOS only)** — On macOS, Asyar uses the Accessibility API to paste text snippets and capture your selected text. Click **Open System Settings**, find Asyar in the list, and enable the toggle. Windows and Linux users can skip this step — it is not required there. On macOS, text expansion won't work until you grant it.
-
-4. **Pick a theme** — Browse a selection of community themes and install one in one click, or stick with the built-in Asyar theme. This step is optional; you can change or add themes any time from the extension store.
-
-5. **Try a few extensions** — Asyar shows a curated list of popular extensions for your platform. Check the ones you want and click **Install selected**, or create your own with the **Create Extension with AI** tool.
-
-6. **One-keystroke AI commands & Zero-Key Setup** — Connect to local authenticated CLIs (Google `agy` or OpenAI `codex`) without an API key, or enter an API key, and set up your initial silent AI commands (like the **Grammar Fix** command: select text in any app, press the hotkey, and the selected text is replaced with the corrected version).
-
-7. **Done & Walkthrough** — Onboarding is complete. Press your new hotkey to open the launcher, or explore the [Walkthrough](./features/walkthrough.md) to turn Asyar features into daily habits as tasks tick themselves off from real use.
-
-You can re-run onboarding at any time from **Settings → General → Re-run onboarding**.
+If you're switching from Raycast, see [Import from Raycast](./features/raycast-import.md). To learn Asyar step by step, open the [Walkthrough](./features/walkthrough.md).
 
 ## Your global hotkey
 
-The global hotkey you chose during setup shows or hides Asyar from anywhere on your computer — even when Asyar is not the active app. It works system-wide, so you do not need to switch apps first.
+The global hotkey shows or hides Asyar from anywhere on your computer — even when Asyar is not the active app. It works system-wide, so you do not need to switch apps first.
 
-To change your hotkey after setup, open **Settings → General** (or **Settings → Shortcuts**) and click inside the shortcut recorder. Press your new combination and click **Save**.
+To change your hotkey, open **Settings → General** (or **Settings → Shortcuts**) and click inside the shortcut recorder. Press your new combination and click **Save**.
 
 Asyar supports:
 

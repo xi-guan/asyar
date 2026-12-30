@@ -53,9 +53,6 @@ export interface AppSettings {
     enabled: Record<string, boolean>;
     autoUpdate?: boolean;
   };
-  onboarding: {
-    completed: boolean;
-  };
   feedback?: FeedbackSettings;
   updates?: {
     channel: 'stable' | 'beta';

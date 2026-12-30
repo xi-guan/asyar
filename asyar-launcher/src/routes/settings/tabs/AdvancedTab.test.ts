@@ -37,7 +37,6 @@ vi.mock('../../../services/settings/settingsService.svelte', () => ({
       shortcut: { modifier: 'Alt', key: 'Space' },
       appearance: { theme: 'system', launchView: 'default', windowWidth: 800, windowHeight: 600 },
       extensions: { enabled: {}, autoUpdate: true },
-      onboarding: { completed: false },
       ai: {
         providers: {},
         temperature: 0.7,
@@ -136,7 +135,6 @@ function createMockHandler(overrides?: Partial<SettingsHandler>): SettingsHandle
         activeTheme: null,
       },
       extensions: { enabled: {}, autoUpdate: true },
-      onboarding: { completed: false },
       feedback: { promptSeen: false },
       updates: { channel: 'stable', autoCheck: true },
       ai: {

@@ -1,6 +1,6 @@
 /**
  * Shows a dropdown in the browser's top layer, anchored to its trigger, so no
- * scrolling or clipping ancestor (a settings card, an onboarding step) can cut
+ * scrolling or clipping ancestor (such as a settings card) can cut
  * it off. The node keeps its place in the DOM, so click-outside and focus
  * handling in the owning component keep working unchanged.
  */

@@ -34,7 +34,6 @@ vi.mock('../../../built-in-features/shortcuts/shortcutService', () => ({
 vi.mock('../../../lib/ipc/commands', () => ({
   discoverExtensions: vi.fn().mockResolvedValue([]),
   getShortcutBackendInfo: getShortcutBackendInfoMock,
-  onboardingCommands: { reset: vi.fn().mockResolvedValue(undefined) },
 }));
 
 vi.mock('../../../lib/ipc/windowCommands', () => ({
@@ -139,11 +138,6 @@ describe('GeneralTab behavior section', () => {
       target: { value: 'hide-and-reset' },
     });
     expect(handler.updateEscapeBehavior).toHaveBeenCalledWith('hide-and-reset');
-  });
-
-  it('keeps Re-run Onboarding in General', () => {
-    render(GeneralTab, { props: { handler: createHandler() } });
-    expect(screen.getByText('Re-run onboarding')).toBeTruthy();
   });
 });
 

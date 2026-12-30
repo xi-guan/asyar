@@ -46,7 +46,7 @@ When changing a shared trait, `AppState` field, `bootstrap` call, or `asyar-plat
 
 1. Update all three `#[cfg(target_os = "macos" | "windows" | "linux")]` branches (or provide a `#[cfg(not(...))]` fallback stub, like `localized_bundle_name` in `asyar-platform/src/lib.rs`).
 2. Never put an unused import or helper outside its matching `#[cfg(...)]` block — `cargo clippy --workspace --all-targets -- -D warnings` runs on both `ubuntu-latest` and `macos-latest` in CI and fails on dead-code/unused-import warnings.
-3. Pass `cfg!(target_os = "...")` as a value rather than duplicating whole blocks when only a boolean differs (e.g., `OnboardingCursor::new(cfg!(target_os = "macos"))`).
+3. Pass `cfg!(target_os = "...")` as a value rather than duplicating whole blocks when only a boolean differs (e.g., `.visible(cfg!(not(target_os = "macos")))`).
 
 ---
 
@@ -102,9 +102,9 @@ WebView2 translates custom Tauri schemes (`asyar-extension://`, `asyar-icon://`,
 
 ### Multi-Webview `data-platform` & Styling
 
-Asyar has multiple independent webviews (`main`, `settings`, `onboarding`, `hud`, `sticky`). Each webview owns a separate DOM and JS realm:
+Asyar has multiple independent webviews (`main`, `settings`, `hud`, `sticky`). Each webview owns a separate DOM and JS realm:
 
-- **Set `data-platform` in every shell**: `AppShell.svelte`, `routes/settings/+page.svelte`, `routes/onboarding/+layout.svelte`, and `routes/hud/+page.svelte` each set `document.documentElement.dataset.platform`.
+- **Set `data-platform` in every shell**: `AppShell.svelte`, `routes/settings/+page.svelte`, and `routes/hud/+page.svelte` each set `document.documentElement.dataset.platform`.
 - **Match both Windows tokens in CSS**: `style.css` and component styles match both `'win32'` and `'windows'`:
   ```css
   html[data-platform='win32'] .foo,

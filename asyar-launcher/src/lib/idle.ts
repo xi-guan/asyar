@@ -26,7 +26,7 @@ let installed = false;
 /**
  * Installs `window.requestIdleCallback` / `cancelIdleCallback` when the
  * engine doesn't provide them. Called from +layout.svelte at component init
- * so every route (launcher, settings, hud, onboarding) is covered before
+ * so every route (launcher, settings, hud) is covered before
  * any consumer schedules work; `runWhenIdle` also self-installs.
  *
  * The fallback fires at the caller's `timeout` deadline rather than "soon":

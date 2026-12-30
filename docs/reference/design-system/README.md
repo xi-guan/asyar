@@ -38,8 +38,8 @@ The four principles, in priority order:
 
 The reference pages say **what exists**. The design language says **why**. The
 skill file says **what to use where** — which font, which colour ramp, which
-typography class, which component, and how the launcher, settings and
-onboarding surfaces differ:
+typography class, which component, and how the launcher and
+settings surfaces differ:
 
 - **[`.agents/skills/design-language/SKILL.md`](../../../.agents/skills/design-language/SKILL.md)**
 

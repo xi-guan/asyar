@@ -67,8 +67,8 @@ class ShortcutStoreClass {
 
     // Cross-webview sync: Rust fires `shortcuts:changed` after every
     // `shortcut_upsert` / `shortcut_remove` so each webview's in-memory
-    // cache stays current. Without this, a shortcut bound from the
-    // onboarding webview never lands in the main launcher's lookup, and
+    // cache stays current. Without this, a shortcut bound from
+    // another webview never lands in the main launcher's lookup, and
     // pressing the hotkey logs "Received shortcut for unknown objectId"
     // because handleFiredShortcut sees a stale empty list.
     try {

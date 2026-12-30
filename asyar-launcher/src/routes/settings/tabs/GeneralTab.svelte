@@ -11,16 +11,12 @@
     ShortcutRecorder,
     Toggle,
   } from '../../../components';
-  import {
-    getShortcutBackendInfo,
-    onboardingCommands,
-    type ShortcutBackendInfo,
-  } from '../../../lib/ipc/commands';
+  import { getShortcutBackendInfo, type ShortcutBackendInfo } from '../../../lib/ipc/commands';
   import { feedbackService } from '../../../services/feedback/feedbackService.svelte';
   import { t } from '../../../services/i18n';
   import { launcherPlacementService } from '../../../services/launcher/launcherPlacementService.svelte';
   import { logService } from '../../../services/log/logService';
-  import { getWaylandBindingGuide } from '../../onboarding/steps/summonSearchSetup';
+  import { getWaylandBindingGuide } from '../../../lib/waylandBindingGuide';
   import type { SettingsHandler } from '../settingsHandlers.svelte';
   import type { PopToRootDelay } from '../../../services/settings/types/AppSettingsType';
   import { resolveEscapeBehavior, type EscapeBehavior } from '../../../lib/keyboard/escapeBehavior';
@@ -128,21 +124,6 @@
         context: {
           message: t(PLACEMENT_ERROR_KEYS[what] ?? 'settings.general.error_save_position'),
         },
-      });
-    }
-  }
-
-  async function rerunOnboarding() {
-    try {
-      await onboardingCommands.reset();
-    } catch (e) {
-      logService.error(`Failed to re-run onboarding: ${e}`);
-      feedbackService.report({
-        source: 'frontend',
-        kind: 'manual',
-        severity: 'error',
-        retryable: false,
-        context: { message: t('settings.general.error_rerun_onboarding') },
       });
     }
   }
@@ -307,19 +288,6 @@
         options={escapeOptions}
         onchange={(v) => handler.updateEscapeBehavior(v as EscapeBehavior)}
       />
-    </SettingsRow>
-  </div>
-</SettingsCard>
-
-<SettingsCard>
-  <div id="general-onboarding">
-    <SettingsRow
-      label={t('settings.general.onboarding')}
-      description={t('settings.general.onboarding_description')}
-    >
-      <Button class="btn-secondary" onclick={rerunOnboarding}
-        >{t('settings.general.rerun_onboarding')}</Button
-      >
     </SettingsRow>
   </div>
 </SettingsCard>

@@ -525,7 +525,7 @@ rhythm around it.
 | `--size-md`  | 20px  | A key chip, a small pill, a status pip          |
 | `--size-lg`  | 24px  | The icon tile in a result row — the unit object |
 | `--size-xl`  | 32px  | An extension avatar, a settings row icon        |
-| `--size-2xl` | 48px  | An empty-state or onboarding glyph              |
+| `--size-2xl` | 48px  | An empty-state glyph                            |
 | `--size-3xl` | 64px  | The largest object in the product               |
 
 The scale is t-shirt named rather than role named (`--size-tile`,
@@ -581,11 +581,11 @@ Do not "clean up" the 1px steps. They are the scale, not rounding error.
 Above 17px the ratio breaks, and that is intentional — those are not UI sizes,
 they are voice sizes, and there are only three:
 
-| Token                 | Value | Role                                    |
-| --------------------- | ----- | --------------------------------------- |
-| `--font-size-2xl`     | 20px  | **The command line.** Nothing else.     |
-| `--font-size-3xl`     | 22px  | A page title                            |
-| `--font-size-display` | 36px  | Onboarding and empty-state display type |
+| Token                 | Value | Role                                |
+| --------------------- | ----- | ----------------------------------- |
+| `--font-size-2xl`     | 20px  | **The command line.** Nothing else. |
+| `--font-size-3xl`     | 22px  | A page title                        |
+| `--font-size-display` | 36px  | Empty-state display type            |
 
 The gap between 17 and 20 is the most important interval in the scale: it is
 what keeps the query unmistakably larger than every other string on screen
@@ -596,13 +596,12 @@ what keeps the query unmistakably larger than every other string on screen
 Same tokens, five different densities. This is the one place the system
 deliberately varies, because the surfaces are read at different speeds.
 
-| Surface        | Rhythm                                                                        | Read at                          |
-| -------------- | ----------------------------------------------------------------------------- | -------------------------------- |
-| **Launcher**   | `--space-2` / `--space-3` inside a row                                        | A glance. Density is the feature |
-| **Settings**   | `--space-3-5` / `--space-5` inside a `SettingsRow`, `--space-5` between cards | Deliberately, with a pointer     |
-| **Onboarding** | `--space-7`+ between blocks                                                   | Once, slowly, one idea per stage |
-| **HUD**        | Single line, no chrome at all                                                 | Peripherally, mid-task           |
-| **Sticky**     | Launcher density, but persistent                                              | Repeatedly, over minutes         |
+| Surface      | Rhythm                                                                        | Read at                          |
+| ------------ | ----------------------------------------------------------------------------- | -------------------------------- |
+| **Launcher** | `--space-2` / `--space-3` inside a row                                        | A glance. Density is the feature |
+| **Settings** | `--space-3-5` / `--space-5` inside a `SettingsRow`, `--space-5` between cards | Deliberately, with a pointer     |
+| **HUD**      | Single line, no chrome at all                                                 | Peripherally, mid-task           |
+| **Sticky**   | Launcher density, but persistent                                              | Repeatedly, over minutes         |
 
 Settings is a sidebar (`SettingsSidebar`) plus a single-column canvas of
 `SettingsCard`s. Each card is introduced by a sentence-case, `13px`, semibold
@@ -610,7 +609,7 @@ Settings is a sidebar (`SettingsSidebar`) plus a single-column canvas of
 `--space-5` apart.
 
 A row that is comfortable in Settings is wasteful in the launcher, and a
-launcher row dropped into onboarding reads as cramped. If you are unsure which
+launcher row dropped into Settings reads as cramped. If you are unsure which
 you are building for, the question is not "how much space looks right" but
 **"how fast is this read"** — which is a measurement, and therefore answerable.
 
@@ -628,7 +627,7 @@ still 40px tall and full-bleed horizontally, so it is a large target by any
 practical measure — just not by the letter of the guideline.
 
 **Two things follow.** Any surface that is _not_ keyboard-first — Settings,
-onboarding, anything with a pointer-only control — has no such excuse and uses
+anything with a pointer-only control — has no such excuse and uses
 the roomier density above. And if the launcher ever grows a control smaller than
 the row itself, that control needs its own target check, because nothing in the
 toolchain measures this.

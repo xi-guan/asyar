@@ -84,7 +84,7 @@ Two faces. There is no third.
 
 | Where                                                                               | Token              | Renders as     |
 | ----------------------------------------------------------------------------------- | ------------------ | -------------- |
-| All UI text — labels, titles, body, buttons, menus, settings, onboarding            | `var(--font-ui)`   | Satoshi        |
+| All UI text — labels, titles, body, buttons, menus, settings                        | `var(--font-ui)`   | Satoshi        |
 | Code, JSON, file paths, IDs, hashes, shortcuts, timestamps, anything column-aligned | `var(--font-mono)` | JetBrains Mono |
 
 - `--font-ui` is applied globally to `*`. You only name it explicitly inside a
@@ -368,7 +368,7 @@ off-grid values in the system, and they exist because sizes had no scale:
 | `--size-md`  | 20px  | A key chip, a small pill, a status pip    |
 | `--size-lg`  | 24px  | The icon tile in a result row             |
 | `--size-xl`  | 32px  | An extension avatar, a settings row icon  |
-| `--size-2xl` | 48px  | An empty-state or onboarding glyph        |
+| `--size-2xl` | 48px  | An empty-state glyph                      |
 | `--size-3xl` | 64px  | The largest object in the product         |
 
 The names are t-shirt, not role, so pick by value and use the canonical column
@@ -408,18 +408,17 @@ That peek is intentional: it tells the user the list scrolls.
 
 The tokens are identical across all five surfaces; the rhythm is not.
 
-| Surface        | Rhythm                                              | Read at                          |
-| -------------- | --------------------------------------------------- | -------------------------------- |
-| **Launcher**   | `--space-2` / `--space-3` inside a row              | A glance. Density is the feature |
-| **Settings**   | `--space-5` / `--space-6` between rows and sections | Deliberately, with a pointer     |
-| **Onboarding** | `--space-7`+ between blocks                         | Once, slowly. One idea per stage |
+| Surface      | Rhythm                                              | Read at                          |
+| ------------ | --------------------------------------------------- | -------------------------------- |
+| **Launcher** | `--space-2` / `--space-3` inside a row              | A glance. Density is the feature |
+| **Settings** | `--space-5` / `--space-6` between rows and sections | Deliberately, with a pointer     |
 
 If you are unsure how much space to use, the question is not "what looks right"
 but **"how fast is this read?"**
 
 Pointer targets: the launcher's 38px row is below the 44px guideline, which is
 an accepted trade for showing nine results and a peek of the tenth on a keyboard-first surface. Nothing
-that is _not_ keyboard-first gets that excuse — Settings and onboarding use the
+that is _not_ keyboard-first gets that excuse — Settings uses the
 roomier density above.
 
 ---
@@ -559,9 +558,6 @@ fails the build if a component is missing from it, so the barrel is trustworthy
 | A set of radio choices in settings                | `SettingsRadioGroup`                                                   |
 | A numeric slider in settings                      | `SettingsRangeSlider`                                                  |
 | A labelled form field with hint and error         | `FormField`                                                            |
-| An onboarding step                                | `OnboardingStage` + `GuidanceStep`                                     |
-| Onboarding progress                               | `StepProgress`                                                         |
-| A "try it now" box in onboarding                  | `TestBox`                                                              |
 
 **`Toggle` vs `Checkbox`.**
 
@@ -750,13 +746,12 @@ follows native macOS System Settings / Raycast Settings.
 The tokens and components are identical across all three. What differs is
 density and how much chrome is acceptable.
 
-| Surface        | Density                                              | Notes                                                                                                                                                   |
-| -------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Launcher**   | Tightest. `--space-2`/`--space-3` inside rows        | Keyboard-first: every action needs a key path and a `KeyboardHint`. Chrome stays invisible                                                              |
-| **Settings**   | Compact single-line rows, `--space-5` between groups | `SettingsSidebar` (220px) + single-column canvas (max 820px) with persistent `SettingsDrillHeader`, `.section-header` + `SettingsCard` + `SettingsRow`. |
-| **Onboarding** | Roomiest. `--space-7`+ between blocks                | One idea per stage. `OnboardingStage` owns the frame; a step supplies content, never its own layout                                                     |
-| **HUD**        | A single line, no chrome                             | Read peripherally, mid-task. It is a standalone webview with no theme injection — the one `design-ok-file` in the repo                                  |
-| **Sticky**     | Launcher density, but persistent                     | Read repeatedly over minutes, so it takes hover states the launcher does not need                                                                       |
+| Surface      | Density                                              | Notes                                                                                                                                                   |
+| ------------ | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Launcher** | Tightest. `--space-2`/`--space-3` inside rows        | Keyboard-first: every action needs a key path and a `KeyboardHint`. Chrome stays invisible                                                              |
+| **Settings** | Compact single-line rows, `--space-5` between groups | `SettingsSidebar` (220px) + single-column canvas (max 820px) with persistent `SettingsDrillHeader`, `.section-header` + `SettingsCard` + `SettingsRow`. |
+| **HUD**      | A single line, no chrome                             | Read peripherally, mid-task. It is a standalone webview with no theme injection — the one `design-ok-file` in the repo                                  |
+| **Sticky**   | Launcher density, but persistent                     | Read repeatedly over minutes, so it takes hover states the launcher does not need                                                                       |
 
 ---
 

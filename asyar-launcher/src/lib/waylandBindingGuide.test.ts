@@ -1,39 +1,5 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-
-const updateShortcut = vi.hoisted(() => vi.fn().mockResolvedValue(true));
-const getShortcutBackendInfo = vi.hoisted(() =>
-  vi.fn().mockResolvedValue({ isWayland: false, compositor: null, isOmarchy: false }),
-);
-
-vi.mock('../../../utils/shortcutManager', () => ({
-  updateShortcut,
-}));
-vi.mock('../../../lib/ipc/shortcutCommands', () => ({
-  getShortcutBackendInfo,
-}));
-
-import { saveHotkey, getWaylandBindingGuide, fetchShortcutBackendInfo } from './summonSearchSetup';
-
-describe('SummonSearch saveHotkey', () => {
-  beforeEach(() => vi.clearAllMocks());
-
-  it('persists the chosen modifier+key', async () => {
-    await saveHotkey({ modifier: 'Super', key: 'K' });
-    expect(updateShortcut).toHaveBeenCalledWith('Super', 'K');
-  });
-
-  it('returns true on success', async () => {
-    updateShortcut.mockResolvedValue(true);
-    const result = await saveHotkey({ modifier: 'Alt', key: 'Space' });
-    expect(result).toBe(true);
-  });
-
-  it('returns error string when updateShortcut fails', async () => {
-    updateShortcut.mockResolvedValue(false);
-    const result = await saveHotkey({ modifier: 'Alt', key: 'Space' });
-    expect(result).toBe('Could not set that shortcut');
-  });
-});
+import { describe, it, expect } from 'vitest';
+import { getWaylandBindingGuide } from './waylandBindingGuide';
 
 describe('getWaylandBindingGuide', () => {
   it('returns null when info is null or not Wayland', () => {
@@ -142,34 +108,5 @@ describe('getWaylandBindingGuide', () => {
         isOmarchy: false,
       },
     );
-  });
-});
-
-describe('fetchShortcutBackendInfo', () => {
-  beforeEach(() => vi.clearAllMocks());
-
-  it('returns backend info from IPC', async () => {
-    getShortcutBackendInfo.mockResolvedValueOnce({
-      isWayland: true,
-      compositor: 'hyprland',
-      isOmarchy: true,
-      omarchyLuaConfig: true,
-    });
-    await expect(fetchShortcutBackendInfo()).resolves.toEqual({
-      isWayland: true,
-      compositor: 'hyprland',
-      isOmarchy: true,
-      omarchyLuaConfig: true,
-    });
-  });
-
-  it('falls back to non-Wayland default when IPC throws', async () => {
-    getShortcutBackendInfo.mockRejectedValueOnce(new Error('not in tauri'));
-    await expect(fetchShortcutBackendInfo()).resolves.toEqual({
-      isWayland: false,
-      compositor: null,
-      isOmarchy: false,
-      omarchyLuaConfig: false,
-    });
   });
 });

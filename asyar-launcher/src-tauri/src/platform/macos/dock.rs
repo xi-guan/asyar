@@ -2,10 +2,7 @@ use tauri::{AppHandle, Manager};
 
 /// Windows that behave like a normal app window: while one is visible, Asyar
 /// shows in the Dock and Cmd+Tab switcher even when "Show in Dock" is off
-const APP_WINDOW_LABELS: [&str; 2] = [
-    crate::SETTINGS_LABEL,
-    crate::onboarding::window::WINDOW_LABEL,
-];
+const APP_WINDOW_LABELS: [&str; 1] = [crate::SETTINGS_LABEL];
 
 /// Re-derives the activation policy from the persisted "Show in Dock" setting
 /// and the visibility of app-style windows.
@@ -75,8 +72,7 @@ pub fn apply_activation_policy(app: &AppHandle, show_dock: bool) {
 /// so its owner must call [`sync_activation_policy`] itself after hiding.
 /// `settings` is such a window; both of its hide paths do this explicitly
 /// (`bootstrap::windows::init_window_listeners` and the Cmd+Q monitor in
-/// `platform::macos::input`). `onboarding` is destroyed on close and needs
-/// nothing extra.
+/// `platform::macos::input`).
 ///
 /// Registering this is additive — Tauri appends window-event handlers rather
 /// than replacing them, so it composes with a window's existing
@@ -105,7 +101,7 @@ mod tests {
         assert!(should_be_regular(true, false));
     }
 
-    // Issue #862: an open Settings/Onboarding window must be Cmd+Tab-reachable
+    // Issue #862: an open Settings window must be Cmd+Tab-reachable
     // even for users who keep the Dock icon hidden.
     #[test]
     fn regular_while_app_window_visible_despite_dock_icon_off() {
@@ -118,9 +114,7 @@ mod tests {
     }
 
     #[test]
-    fn tracks_both_app_style_windows() {
-        assert_eq!(APP_WINDOW_LABELS.len(), 2);
-        assert!(APP_WINDOW_LABELS.contains(&"settings"));
-        assert!(APP_WINDOW_LABELS.contains(&"onboarding"));
+    fn tracks_the_settings_window() {
+        assert_eq!(APP_WINDOW_LABELS, ["settings"]);
     }
 }

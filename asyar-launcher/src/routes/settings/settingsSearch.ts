@@ -49,11 +49,6 @@ export const SETTINGS_ROW_CATALOG: CatalogEntry[] = [
   },
   { labelKey: 'settings.appearance.list_density', tab: 'appearance', keywords: ['rows', 'icons'] },
   { labelKey: 'settings.general.sound_effects', tab: 'general', keywords: ['audio'] },
-  {
-    labelKey: 'settings.general.rerun_onboarding',
-    tab: 'general',
-    keywords: ['onboarding', 'welcome'],
-  },
   { labelKey: 'settings.advanced.pop_to_root', tab: 'general', keywords: ['root search'] },
   { labelKey: 'settings.advanced.escape_key', tab: 'general', keywords: ['esc'] },
   { labelKey: 'settings.advanced.developer_mode', tab: 'advanced', keywords: ['developer'] },

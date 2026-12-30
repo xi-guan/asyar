@@ -439,7 +439,6 @@ describe('CloudSyncService (Task 4B delta-sync rewrite)', () => {
           windowHeight: 600,
         },
         extensions: { enabled: {} },
-        onboarding: { completed: true },
         privacy: { crashReportMode: 'off' as const, usageShareMode: 'off' as const },
         fileSearch: {
           enabled: true,

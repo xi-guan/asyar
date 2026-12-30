@@ -85,9 +85,6 @@ export const DEFAULT_SETTINGS: AppSettings = {
     enabled: {},
     autoUpdate: true,
   },
-  onboarding: {
-    completed: false,
-  },
   feedback: {
     promptSeen: false,
   },

@@ -302,7 +302,7 @@
 
   onMount(() => {
     // Opts this window into the fixed-height chain in style.css; the settings
-    // and onboarding windows share the stylesheet but size to their viewport.
+    // window shares the stylesheet but sizes to its viewport.
     document.documentElement.dataset.window = 'launcher';
     // Warm the emoji font off the critical path — first paint and the
     // compactSync reveal own the first frames; the prewarm only needs to

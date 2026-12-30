@@ -285,7 +285,7 @@ spacing scale. A 4px grid, so an object always lands on the spacing rhythm.
 | `--size-md`  | `20px` | A key chip, a small pill, a status pip    |
 | `--size-lg`  | `24px` | The icon tile in a result row             |
 | `--size-xl`  | `32px` | An extension avatar, a settings row icon  |
-| `--size-2xl` | `48px` | An empty-state or onboarding glyph        |
+| `--size-2xl` | `48px` | An empty-state glyph                      |
 | `--size-3xl` | `64px` | The largest object in the product         |
 
 The names are t-shirt rather than role, so pick by value and treat the

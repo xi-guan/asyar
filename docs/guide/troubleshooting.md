@@ -57,7 +57,7 @@ On macOS, Asyar needs Accessibility access to paste text snippets and capture se
 3. Enable the toggle next to Asyar.
 4. If Asyar was already in the list but toggled off, toggle it off and back on, then relaunch Asyar.
 
-You can also reach this screen directly from **Settings → General → Re-run onboarding**, which guides you through the accessibility step again.
+You can also open this screen from the accessibility row in **Settings → Privacy & Permissions**.
 
 ## Search feels slow
 

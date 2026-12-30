@@ -60,8 +60,8 @@ When a sentence wraps part of itself in an element (`<kbd>`, `<code>`, `<strong>
 
 ```svelte
 <p>
-  {t('onboarding.summon_lede_pre')} <kbd>{shortcut}</kbd>
-  {t('onboarding.summon_lede_mid')}
+  {t('my_feature.summon_lede_pre')} <kbd>{shortcut}</kbd>
+  {t('my_feature.summon_lede_post')}
 </p>
 ```
 
@@ -146,7 +146,7 @@ Group keys by where they are used and keep them under an existing namespace: `co
 
 Asyar's UI strings are split across two repositories:
 
-- **Host launcher (`Asyar-Project`)**: Core launcher UI, settings, onboarding, and native Rust tray/window strings live in [`asyar-launcher/src/locales/`](../../asyar-launcher/src/locales/) and [`asyar-launcher/src-tauri/src/locale/native.rs`](../../asyar-launcher/src-tauri/src/locale/native.rs).
+- **Host launcher (`Asyar-Project`)**: Core launcher UI, settings, and native Rust tray/window strings live in [`asyar-launcher/src/locales/`](../../asyar-launcher/src/locales/) and [`asyar-launcher/src-tauri/src/locale/native.rs`](../../asyar-launcher/src-tauri/src/locale/native.rs).
 - **Official / bundled extensions ([`asyar-extensions`](https://github.com/Xoshbin/asyar-extensions))**: Default features such as `clipboard-history`, `create-extension`, `notes`, `portals`, `raycast-import`, `scripts`, `snippets`, `url-opener`, `usage-stats`, and `window-layouts` maintain their own `extensions/<name>/src/locales/<lang>.json` catalogs and `src/i18n.ts` registrations.
 
 To provide a complete translation for a new language, submit PRs to both repositories (see [`asyar-extensions/CONTRIBUTING.md`](https://github.com/Xoshbin/asyar-extensions/blob/main/CONTRIBUTING.md) for the extensions repo workflow).

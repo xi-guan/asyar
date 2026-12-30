@@ -10,7 +10,7 @@
 //! early-boot events behave exactly as today.
 //!
 //! The queue is drained by exactly one poller: the `main` launcher window.
-//! Every other webview (settings, onboarding, hud, sticky notes, ...) never
+//! Every other webview (settings, hud, sticky notes, ...) never
 //! polls, so once the poller has connected those windows receive each event
 //! through a targeted `emit_to` instead. The two audiences are disjoint, so
 //! nothing is delivered twice, and the hot launcher webview stays eval-free.

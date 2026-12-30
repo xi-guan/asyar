@@ -627,7 +627,7 @@ pub fn shortcut_upsert(
     let conn = store.conn()?;
     super::shortcuts::upsert(&conn, &shortcut)?;
     // Broadcast so every webview's shortcutStore reloads. Without this,
-    // a shortcut added from the onboarding webview never lands in the
+    // a shortcut added from another webview never lands in the
     // main launcher's in-memory cache — `handleFiredShortcut` then logs
     // "Received shortcut for unknown objectId" because the lookup misses
     // even though Rust dispatched the event correctly.

@@ -163,17 +163,6 @@ to mount your own.
 `DisableE2eeDialog`, plus `RequiredPreferencesDialog` and
 `PreferencesPromptHost`.
 
-## Onboarding
-
-| Component         | Use for                                            |
-| :---------------- | :------------------------------------------------- |
-| `OnboardingStage` | The frame for one onboarding step. Owns the layout |
-| `GuidanceStep`    | A single instruction within a stage                |
-| `StepProgress`    | Progress through the onboarding sequence           |
-| `LauncherHint`    | A hint card pointing at launcher behaviour         |
-| `TestBox`         | A "try it now" box                                 |
-| `ExpansionDemo`   | The compact→expanded animation demo                |
-
 ## Extension hosting and dev
 
 | Component                | Use for                                                                                  |

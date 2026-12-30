@@ -95,7 +95,7 @@ export function resolveNavigation(payload: NavPayload, developerEnabled: boolean
  * for a feature ("clipboard", "theme") finds the tab that contains it.
  */
 export const SETTINGS_TAB_KEYWORDS: Partial<Record<SettingsTabId, string[]>> = {
-  general: ['hotkey', 'placement', 'onboarding', 'escape'],
+  general: ['hotkey', 'placement', 'escape'],
   appearance: ['theme', 'dark', 'light', 'window', 'density', 'interface size'],
   applications: ['apps', 'applications', 'search scope', 'directories', 'launch'],
   'built-in-features': [

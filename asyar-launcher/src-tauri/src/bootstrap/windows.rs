@@ -329,11 +329,6 @@ pub fn init_windows(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Erro
         crate::platform::macos::prewarm_launcher_panel(&window, &panel);
     }
 
-    // Onboarding: open the window if needed
-    if let Err(e) = crate::onboarding::window::open_if_needed(handle) {
-        log::warn!("Onboarding window failed to open: {}", e);
-    }
-
     #[cfg(target_os = "macos")]
     crate::platform::macos::register_cmdq_monitor(handle.clone());
 

@@ -185,7 +185,6 @@ pub mod clipboard_markup;
 pub mod clipboard_privacy;
 pub mod color_sampler;
 pub mod commands;
-pub mod confetti;
 pub mod crypto;
 pub mod deeplink;
 pub mod diagnostics;
@@ -211,7 +210,6 @@ mod notes_export;
 pub mod notifications;
 pub mod oauth;
 pub mod ocr;
-pub mod onboarding;
 pub mod opener_scope;
 pub mod opener_service;
 pub mod permissions;
@@ -661,9 +659,6 @@ pub fn run() {
             launcher_shown_at: Mutex::new(None),
             last_interaction: Mutex::new(std::time::Instant::now()),
         })
-        .manage(crate::onboarding::commands::OnboardingCursor::new(cfg!(
-            target_os = "macos"
-        )))
         .setup(setup_app)
         .invoke_handler(crate::compose_handlers!(
             app_commands,
@@ -680,7 +675,7 @@ pub fn run() {
         .run(|app_handle, event| match event {
             // Closing a window must NEVER quit Asyar — it lives in the tray and
             // is summoned by hotkey, so windows come and go (sticky notes,
-            // settings, onboarding). Tauri's default is to exit once the last
+            // settings). Tauri's default is to exit once the last
             // window closes; every intentional quit path (tray menu, the Quit
             // command, factory reset) calls `app.exit(0)` instead, which
             // carries an exit code. Only those are allowed through.

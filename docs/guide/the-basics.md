@@ -79,7 +79,7 @@ Once you press `Tab`:
 
 You can configure which AI provider powers the chip, and add multiple AI providers, in **Settings → AI**.
 
-AI agents can also be assigned a direct hotkey during onboarding or from the Manage Agents view, so you can invoke a specific agent without opening the launcher at all.
+AI agents can also be assigned a direct hotkey from the Manage Agents view, so you can invoke a specific agent without opening the launcher at all.
 
 ## Command arguments
 

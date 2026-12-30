@@ -11,8 +11,7 @@
     value?: Theme;
     onchange?: (v: Theme) => void;
     /** Background token for the unselected circle. Default `'tertiary'`
-     *  matches this component's onboarding usage (inside a `Card`, which is
-     *  `--bg-secondary`). Settings' `GeneralTab` passes `'secondary'` since
+     *  suits placement on a `--bg-secondary` surface (such as a `Card`). Settings' `GeneralTab` passes `'secondary'` since
      *  it sits inside a `SettingsCard`, which is `--bg-tertiary` — using the
      *  same token there would make the circle disappear into its card. */
     wellBackground?: 'tertiary' | 'secondary';

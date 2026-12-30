@@ -20,7 +20,6 @@ The General tab covers core appearance, window placement, and system integration
 - **Window Mode** — Choose between Default (search bar + results list visible immediately) and Compact (search bar only; results expand when you type).
 - **Custom Themes** — If you have installed community themes, a theme picker appears here. Select a theme to apply it instantly.
 - **Language** — Choose your preferred language (including English and Brazilian Portuguese `pt-BR`).
-- **Onboarding** — Click "Re-run onboarding" to walk through the welcome flow again — useful if you skipped any steps the first time.
 
 ## Appearance
 

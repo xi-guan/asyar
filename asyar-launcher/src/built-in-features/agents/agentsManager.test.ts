@@ -189,7 +189,7 @@ describe('AgentsManager', () => {
   });
 
   it('agents_changed_event_re_registers_dynamic_commands_with_current_service_agents', async () => {
-    // Symptom this test pins: after onboarding seeds agents via
+    // Symptom this test pins: after another webview seeds agents via
     // upsertDefaultAgent / seedGrammarFixAgent (neither of which calls
     // manager.refresh explicitly), the new agents land in SQLite + the
     // reactive service.agents but never reach Rust's dynamic command

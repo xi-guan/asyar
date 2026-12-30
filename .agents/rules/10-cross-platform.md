@@ -19,7 +19,7 @@ Asyar targets macOS, Windows, and Linux (X11 and Wayland). Local builds and `pnp
 - **Suppress Windows Console Flash**: Set `CREATE_NO_WINDOW` (`0x0800_0000`) via `CommandExt::creation_flags` on `#[cfg(target_os = "windows")]` whenever spawning console-subsystem binaries (`powershell`, `where`, extension shell commands).
 - **Sanitize Linux AppImage Children**: Call `crate::platform::linux::sanitize_command(&mut cmd)` before spawning external apps or `xdg-open` so AppImage `LD_LIBRARY_PATH` / `XDG_DATA_DIRS` overrides do not crash host binaries.
 - **Use `tauri-plugin-http` from JS**: Webview/extension HTTP must go through `network:fetch` (`tauri-plugin-http`), never raw WebView `fetch()`, which fails CORS on Windows `tauri://` origins.
-- **Per-Webview `data-platform` & Surfaces**: Every separate webview (`main`, `settings`, `onboarding`, `hud`) must set `document.documentElement.dataset.platform`. Match both `'win32'` and `'windows'` in Windows CSS selectors, and never set opaque root backgrounds.
+- **Per-Webview `data-platform` & Surfaces**: Every separate webview (`main`, `settings`, `hud`) must set `document.documentElement.dataset.platform`. Match both `'win32'` and `'windows'` in Windows CSS selectors, and never set opaque root backgrounds.
 - **Wayland Awareness**: Do not assume global hotkey grabs (`XGrabKey`), synchronous focus-on-show, or synthetic input/selection capture work on Wayland.
 
 For full patterns, examples, and checklists, see `.agents/skills/cross-platform/SKILL.md`.

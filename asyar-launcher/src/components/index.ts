@@ -90,10 +90,6 @@ export { default as ModelSelector } from './form/ModelSelector.svelte';
 export { default as SearchableSelect } from './form/SearchableSelect.svelte';
 export type { SelectOption } from './form/SearchableSelect.svelte';
 
-// Onboarding
-export { default as OnboardingStage } from './onboarding/OnboardingStage.svelte';
-export { default as StepProgress } from './onboarding/StepProgress.svelte';
-
 // Search
 export { default as ArgumentChipRow } from './search/ArgumentChipRow.svelte';
 export { default as CommandArgInput } from './search/CommandArgInput.svelte';

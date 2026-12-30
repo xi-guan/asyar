@@ -9,7 +9,7 @@ function source(path: string): string {
 }
 
 describe('DialogHost placement', () => {
-  it('is owned once by AppShell so onboarding can render queued consent', () => {
+  it('is owned once by AppShell so every AppShell window can render queued consent', () => {
     const appShell = source('components/layout/AppShell.svelte');
     const launcherPage = source('routes/+page.svelte');
     const settingsPage = source('routes/settings/+page.svelte');

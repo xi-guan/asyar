@@ -1,5 +1,4 @@
-//! Walkthrough — the long-lived task list that teaches Asyar after the
-//! one-shot onboarding tour is over.
+//! Walkthrough — the long-lived task list that teaches Asyar.
 //!
 //! Tasks are *declared*, never hardcoded: any extension (Tier 1 built-in or
 //! Tier 2 from the Store) contributes them through a `walkthrough` array in

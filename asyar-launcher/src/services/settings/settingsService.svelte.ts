@@ -55,9 +55,6 @@ const DEFAULT_SETTINGS: AppSettings = {
     enabled: {},
     autoUpdate: true,
   },
-  onboarding: {
-    completed: false,
-  },
   feedback: {
     promptSeen: false,
   },
@@ -433,7 +430,6 @@ class SettingsService implements ISettingsService {
             ...typedStored?.extensions?.enabled,
           },
         },
-        onboarding: { ...DEFAULT_SETTINGS.onboarding, ...typedStored?.onboarding },
         feedback: typedStored?.feedback
           ? { ...DEFAULT_SETTINGS.feedback, ...typedStored.feedback }
           : DEFAULT_SETTINGS.feedback,

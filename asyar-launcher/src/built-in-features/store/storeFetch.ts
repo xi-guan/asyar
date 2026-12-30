@@ -13,8 +13,7 @@ type StorePage = {
 
 /**
  * Fetches the raw list of extensions from the store registry. Used by the
- * Store UI as well as the onboarding featured-extensions/themes steps. Does
- * not apply local install-status overrides — callers add those if needed.
+ * Store UI. Does not apply local install-status overrides — callers add those if needed.
  */
 export async function fetchAllStoreItems(): Promise<ApiExtension[]> {
   const items: ApiExtension[] = [];

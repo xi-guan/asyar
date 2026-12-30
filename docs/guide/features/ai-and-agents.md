@@ -83,13 +83,13 @@ A **silent agent** runs in the background with no chat window. You trigger it wi
 ![A silent AI command fixing selected text in place](../../images/feature-ai-agents-silent-command.png)
 _Figure: select text in any app, press the hotkey, and a silent agent replaces it with the result._
 
-### The built-in Grammar Fix command
+### Example: a Grammar Fix command
 
-During onboarding, Asyar offers to create a **Grammar Fix** silent agent for you (the "One-keystroke AI commands" step). It is set up with:
+A useful first silent agent is **Grammar Fix**. Create it as described below, with:
 
 - **Input:** the text you have selected in whatever app you are using.
 - **Output:** the corrected text replaces your selection instantly.
-- **Hotkey:** ⌘⇧L on macOS / Ctrl+Shift+L on Windows and Linux (you can change it at any time).
+- **Hotkey:** for example ⌘⇧L on macOS / Ctrl+Shift+L on Windows and Linux.
 
 So the workflow is: select some text → press the hotkey → done. No windows, no copy-paste.
 

@@ -227,7 +227,7 @@
   --size-md: 20px; /* a key chip, a small pill, a status pip */
   --size-lg: 24px; /* the icon tile in a result row — the launcher's unit object */
   --size-xl: 32px; /* an extension avatar, a settings row icon */
-  --size-2xl: 48px; /* an empty-state or onboarding glyph */
+  --size-2xl: 48px; /* an empty-state glyph */
   --size-3xl: 64px; /* the largest object in the product */
 
   /* Launcher shell metrics. The window chrome is fixed-position by design
@@ -1706,14 +1706,6 @@ html[data-platform='linux'][data-theme='dark'] .macos-panel {
     gap: 8px;
     color: var(--text-secondary);
     font-size: var(--font-size-md);
-  }
-
-  /* ── Onboarding gradient highlight ──────────────────── */
-  .onb-hl {
-    background: linear-gradient(90deg, var(--asyar-brand), var(--accent-primary));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
   }
 
   /* ── Pressable feedback ──────────────────────────────── */

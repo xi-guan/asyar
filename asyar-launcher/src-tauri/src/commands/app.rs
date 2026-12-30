@@ -524,7 +524,7 @@ pub fn set_window_glass(app_handle: AppHandle, enabled: bool) -> Result<(), AppE
 
 /// Shows the launcher panel using the same logic as the global-hotkey handler.
 ///
-/// Intended for use from non-command code (e.g., `onboarding::window`) that
+/// Intended for use from non-command code (e.g., `opener_service`) that
 /// holds an `&AppHandle` but not a `State<'_, AppState>`. Accesses managed
 /// state via `app.state::<AppState>()`.
 pub fn show_launcher(app: &AppHandle) -> Result<(), AppError> {
@@ -543,10 +543,8 @@ pub fn show_launcher(app: &AppHandle) -> Result<(), AppError> {
     }
     #[cfg(not(target_os = "macos"))]
     {
-        // Intentionally omits capture_previous_foreground: the caller is
-        // the onboarding completion flow, where the previously-focused
-        // window is Asyar's own onboarding window. Recording it would
-        // corrupt the snippet/paste target on the first launch.
+        // Intentionally omits capture_previous_foreground: callers are not
+        // the hotkey path, so the focused window is not a paste target.
         let window = app
             .get_webview_window(SPOTLIGHT_LABEL)
             .ok_or_else(|| AppError::NotFound("launcher window".to_string()))?;
