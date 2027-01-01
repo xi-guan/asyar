@@ -106,9 +106,8 @@
   const fullItemCache = new Map<string, ClipboardHistoryItem>();
   const thumbnailCache = new Map<string, Record<string, string | null>>();
 
-  const MAX_URL_PREVIEW_CACHE = 12;
-  const urlPreviewCache = new Map<string, WebPreviewResult>();
-  let urlPreviewState = $state<{ url: string; result: WebPreviewResult | 'loading' } | null>(null);
+  const MAX_HTML_PREVIEW_CACHE = 12;
+  const htmlPreviewCache = new Map<string, WebPreviewResult>();
   let htmlPreviewState = $state<{ id: string; result: WebPreviewResult | 'loading' } | null>(null);
   let loadedImageDims = $state<{ width: number; height: number } | null>(null);
 
@@ -132,21 +131,15 @@
   const isUrl = $derived(
     selected?.type === ClipboardItemType.Text && /^https?:\/\/[^\s]+$/.test(effectiveContent.trim()),
   );
-  const isUrlIframeVisible = $derived(
+  const isHtmlIframeVisible = $derived(
     Boolean(
       !selected?.redactedKinds?.length &&
         clipboardViewState.showRenderedHtml &&
-        ((isUrl &&
-          urlPreviewState?.result &&
-          urlPreviewState.result !== 'loading' &&
-          urlPreviewState.result.status === 'ok' &&
-          urlPreviewState.result.previewUrl &&
-          !urlPreviewState.result.isLikelySpa) ||
-          (selected?.type === ClipboardItemType.Html &&
-            htmlPreviewState?.result &&
-            htmlPreviewState.result !== 'loading' &&
-            htmlPreviewState.result.status === 'ok' &&
-            htmlPreviewState.result.previewUrl)),
+        selected?.type === ClipboardItemType.Html &&
+        htmlPreviewState?.result &&
+        htmlPreviewState.result !== 'loading' &&
+        htmlPreviewState.result.status === 'ok' &&
+        htmlPreviewState.result.previewUrl,
     ),
   );
 
@@ -633,55 +626,6 @@
     }, 60);
   });
 
-  // Fetch URL preview via host-minted `asyar-preview://` when a URL text item is selected.
-  $effect(() => {
-    const url = isUrl && clipboardViewState.showRenderedHtml ? effectiveContent.trim() : '';
-    if (!url || selected?.redactedKinds?.length) {
-      urlPreviewState = null;
-      return;
-    }
-
-    const cached = urlPreviewCache.get(url);
-    if (cached) {
-      urlPreviewState = { url, result: cached };
-      return;
-    }
-
-    let cancelled = false;
-    urlPreviewState = { url, result: 'loading' };
-    void webPreview
-      .createFromUrl(url, { timeout: 15_000 })
-      .then((res) => {
-        if (cancelled) {
-          if (res.token) void webPreview.revoke(res.token);
-          return;
-        }
-        if (res.status === 'ok' && res.token) {
-          if (urlPreviewCache.size >= MAX_URL_PREVIEW_CACHE) {
-            const oldestKey = urlPreviewCache.keys().next().value;
-            if (oldestKey) {
-              const evicted = urlPreviewCache.get(oldestKey);
-              urlPreviewCache.delete(oldestKey);
-              if (evicted?.token) void webPreview.revoke(evicted.token);
-            }
-          }
-          urlPreviewCache.set(url, res);
-        }
-        urlPreviewState = { url, result: res };
-      })
-      .catch((err) => {
-        if (cancelled) return;
-        urlPreviewState = {
-          url,
-          result: { status: 'error', error: err instanceof Error ? err.message : String(err) },
-        };
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  });
-
   // Render copied HTML items via host-minted `asyar-preview://` (offline CSP,
   // preserving inline <style> without weakening EXTENSION_CSP). Wait for
   // `fullItem.content` rather than caching the truncated `selected.preview`.
@@ -706,7 +650,7 @@
     }
 
     const cacheKey = `html:${item.id}`;
-    const cached = urlPreviewCache.get(cacheKey);
+    const cached = htmlPreviewCache.get(cacheKey);
     if (cached) {
       htmlPreviewState = { id: item.id, result: cached };
       return;
@@ -722,15 +666,15 @@
           return;
         }
         if (res.status === 'ok' && res.token) {
-          if (urlPreviewCache.size >= MAX_URL_PREVIEW_CACHE) {
-            const oldestKey = urlPreviewCache.keys().next().value;
+          if (htmlPreviewCache.size >= MAX_HTML_PREVIEW_CACHE) {
+            const oldestKey = htmlPreviewCache.keys().next().value;
             if (oldestKey) {
-              const evicted = urlPreviewCache.get(oldestKey);
-              urlPreviewCache.delete(oldestKey);
+              const evicted = htmlPreviewCache.get(oldestKey);
+              htmlPreviewCache.delete(oldestKey);
               if (evicted?.token) void webPreview.revoke(evicted.token);
             }
           }
-          urlPreviewCache.set(cacheKey, res);
+          htmlPreviewCache.set(cacheKey, res);
         }
         htmlPreviewState = { id: item.id, result: res };
       })
@@ -958,10 +902,10 @@
     stopKey?.();
     window.removeEventListener('keydown', handleWindowKeydown);
     unregisterActions();
-    for (const cached of urlPreviewCache.values()) {
+    for (const cached of htmlPreviewCache.values()) {
       if (cached.token) void webPreview.revoke(cached.token);
     }
-    urlPreviewCache.clear();
+    htmlPreviewCache.clear();
   });
 </script>
 
@@ -1040,7 +984,7 @@
     {#if selected}
       <div
         class="detail-body"
-        class:detail-body--iframe={isUrlIframeVisible}
+        class:detail-body--iframe={isHtmlIframeVisible}
         bind:this={detailEl}
         oncopy={handlePreviewCopy}
       >
@@ -1120,48 +1064,19 @@
             </div>
           {/if}
         {:else if isUrl && clipboardViewState.showRenderedHtml}
-          {#if urlPreviewState?.result === 'loading'}
-            <div class="url-loading">
-              <div class="url-progress-bar"><div class="url-progress-fill"></div></div>
-              <div class="url-skeleton">
-                <div class="skeleton-line" style="width: 55%;"></div>
-                <div class="skeleton-line" style="width: 85%;"></div>
-                <div class="skeleton-block"></div>
-              </div>
+          <div class="url-preview">
+            <asyar-icon name="icon:link" size="28" class="url-icon"></asyar-icon>
+            <div class="url-domain">
+              {(() => {
+                try {
+                  return new URL(effectiveContent.trim()).hostname;
+                } catch {
+                  return effectiveContent.trim();
+                }
+              })()}
             </div>
-          {:else if urlPreviewState?.result && urlPreviewState.result.status === 'ok' && urlPreviewState.result.previewUrl && !urlPreviewState.result.isLikelySpa}
-            <iframe
-              class="url-iframe"
-              src={urlPreviewState.result.previewUrl}
-              sandbox=""
-              tabindex="-1"
-              title={urlPreviewState.result.title || effectiveContent.trim()}
-            ></iframe>
-          {:else}
-            {@const previewMeta =
-              urlPreviewState?.result && urlPreviewState.result !== 'loading'
-                ? urlPreviewState.result
-                : null}
-            <div class="url-preview">
-              <asyar-icon name="icon:link" size="28" class="url-icon"></asyar-icon>
-              {#if previewMeta?.title}
-                <div class="url-title">{previewMeta.title}</div>
-              {/if}
-              <div class="url-domain">
-                {(() => {
-                  try {
-                    return new URL(effectiveContent.trim()).hostname;
-                  } catch {
-                    return effectiveContent.trim();
-                  }
-                })()}
-              </div>
-              {#if previewMeta?.description}
-                <div class="url-description">{previewMeta.description}</div>
-              {/if}
-              <div class="url-full">{effectiveContent.trim()}</div>
-            </div>
-          {/if}
+            <div class="url-full">{effectiveContent.trim()}</div>
+          </div>
         {:else if selected.type === ClipboardItemType.Html}
           {#if clipboardViewState.showRenderedHtml}
             {#if htmlPreviewState?.result && htmlPreviewState.result !== 'loading' && htmlPreviewState.result.status === 'ok' && htmlPreviewState.result.previewUrl}
@@ -1568,38 +1483,6 @@
     }
   }
 
-  .url-skeleton {
-    padding: var(--space-6);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-  }
-
-  .skeleton-line {
-    height: 14px;
-    border-radius: var(--radius-xs);
-    background: var(--bg-tertiary);
-    animation: skeleton-pulse 1.5s ease-in-out infinite;
-  }
-
-  .skeleton-block {
-    height: 80px;
-    border-radius: var(--radius-sm);
-    background: var(--bg-tertiary);
-    animation: skeleton-pulse 1.5s ease-in-out infinite;
-    animation-delay: 0.3s;
-  }
-
-  @keyframes skeleton-pulse {
-    0%,
-    100% {
-      opacity: 0.4;
-    }
-    50% {
-      opacity: 0.8;
-    }
-  }
-
   .url-preview {
     display: flex;
     flex-direction: column;
@@ -1631,29 +1514,6 @@
     padding: var(--space-2) var(--space-4);
     background: var(--bg-secondary);
     border-radius: var(--radius-sm);
-  }
-
-  .url-title {
-    font-size: var(--font-size-md, 14px);
-    font-weight: 600;
-    color: var(--text-primary);
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-  }
-
-  .url-description {
-    font-size: var(--font-size-xs);
-    color: var(--text-secondary);
-    max-width: 420px;
-    line-height: 1.45;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
   }
 
   .info-panel {

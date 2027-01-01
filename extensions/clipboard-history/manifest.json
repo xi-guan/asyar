@@ -24,8 +24,7 @@
     "shell:open-url",
     "shell:open-path",
     "snippets:contribute",
-    "ai",
-    "network"
+    "ai"
   ],
   "permissionArgs": {
     "files:read": ["~/**"]

@@ -8,7 +8,6 @@ import {
   type IFeedbackService,
   type IFilesService,
   type ILogService,
-  type INetworkService,
   type IOpenerService,
   type IScreenService,
   type SourceAppSummary,
@@ -135,7 +134,6 @@ export class ClipboardViewStateClass {
   clipboardService?: IClipboardHistoryService;
   logService?: ILogService;
   feedbackService?: IFeedbackService;
-  networkService?: INetworkService;
   openerService?: IOpenerService;
   screenService?: IScreenService;
   filesService?: IFilesService;
@@ -147,7 +145,6 @@ export class ClipboardViewStateClass {
     this.clipboardService = context.getService<IClipboardHistoryService>('clipboard');
     this.logService = context.getService<ILogService>('log');
     this.feedbackService = context.getService<IFeedbackService>('feedback');
-    this.networkService = context.getService<INetworkService>('network');
     this.openerService = context.getService<IOpenerService>('opener');
     this.screenService = context.getService<IScreenService>('screen');
     this.filesService = context.getService<IFilesService>('files');
